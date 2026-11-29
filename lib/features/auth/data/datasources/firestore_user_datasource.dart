@@ -7,6 +7,7 @@ abstract interface class FirestoreUserDatasource {
   Future<void> createUserProfile({required UserModel user});
   Future<UserModel?> getUserProfile(String userId);
   Future<void> updateUserProfile(UserModel user);
+  Future<void> markEmailVerified(String userId);
   Future<void> deleteUserProfile(String userId);
 }
 
@@ -44,6 +45,13 @@ class FirestoreUserDatasourceImpl implements FirestoreUserDatasource {
         .collection('users')
         .doc(user.userId)
         .update(user.toFirestore());
+  }
+
+  @override
+  Future<void> markEmailVerified(String userId) async {
+    await _firestore.collection('users').doc(userId).update({
+      'isEmailVerified': true,
+    });
   }
 
   @override

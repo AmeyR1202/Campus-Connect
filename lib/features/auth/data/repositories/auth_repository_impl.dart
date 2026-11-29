@@ -68,7 +68,12 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<AuthFailures, bool>> checkEmailVerified() {
     return _guard(() async {
-      return await _authDataSource.reloadAndCheckEmailVerified();
+      final isVerified = await _authDataSource.reloadAndCheckEmailVerified();
+      final firebaseUser = _authDataSource.currentUser;
+      if (isVerified && firebaseUser != null) {
+        await _syncVerifiedUser(firebaseUser);
+      }
+      return isVerified;
     });
   }
 
@@ -174,6 +179,47 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<AuthFailures, UserEntity?>> applyEmailVerificationCode({
+    required String oobCode,
+  }) {
+    return _guard(() async {
+      await _authDataSource.applyActionCode(oobCode);
+      final firebaseUser = _authDataSource.currentUser;
+      if (firebaseUser == null) return null;
+      return _syncVerifiedUser(firebaseUser);
+    });
+  }
+
+  @override
+  Future<Either<AuthFailures, String>> verifyPasswordResetCode({
+    required String oobCode,
+  }) {
+    return _guard(() => _authDataSource.verifyPasswordResetCode(oobCode));
+  }
+
+  @override
+  Future<Either<AuthFailures, Unit>> confirmPasswordReset({
+    required String oobCode,
+    required String newPassword,
+  }) {
+    return _guard(() async {
+      await _authDataSource.confirmPasswordReset(
+        oobCode: oobCode,
+        newPassword: newPassword,
+      );
+      return unit;
+    });
+  }
+
+  Future<UserEntity> _syncVerifiedUser(User firebaseUser) async {
+    final profile = await _userDataSource.getUserProfile(firebaseUser.uid);
+    if (profile != null && !profile.isEmailVerified) {
+      await _userDataSource.markEmailVerified(firebaseUser.uid);
+    }
+    return _resolveUser(profile, firebaseUser);
+  }
+
+  @override
   Future<Either<AuthFailures, UserEntity>> signInWithApple() {
     return _guard(() async {
       final credential = await _authDataSource.signInWithApple();
@@ -249,6 +295,8 @@ class AuthRepositoryImpl implements AuthRepository {
       'invalid-email' => const InvalidCredentialsFailure(),
       'email-already-in-use' => const EmailAlreadyInUseFailure(),
       'weak-password' => const WeakPasswordFailure(),
+      'expired-action-code' => const ExpiredActionCodeFailure(),
+      'invalid-action-code' => const InvalidActionCodeFailure(),
       'network-request-failed' => const AuthNetworkFailure(),
       _ => AuthServerFailure(e.message ?? 'Authentication failed.'),
     };

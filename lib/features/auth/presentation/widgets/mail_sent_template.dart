@@ -1,7 +1,8 @@
 import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:campus_connect/core/utils/app_launcher.dart';
-import 'package:campus_connect/core/widgets/app_back_button.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/orbiting_mail_graphic.dart';
 import 'package:flutter/material.dart';
 
@@ -51,24 +52,7 @@ class MailSentTemplate extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // 1. Top Navigation Bar
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        AppBackButton(onPressed: onBackPressed),
-                        const Text(
-                          'Campus\nConnect',
-                          textAlign: TextAlign.right,
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            height: 1.05,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: -0.3,
-                            color: Color(0xFF151515),
-                          ),
-                        ),
-                      ],
-                    ),
+                    AuthHeader(onBackPressed: onBackPressed),
                     const SizedBox(height: 24),
 
                     // 2. Orbiting Mail Graphic + Caption
@@ -89,37 +73,10 @@ class MailSentTemplate extends StatelessWidget {
                     const SizedBox(height: 32),
 
                     // 3. Hero Headline Block
-                    Text(
-                      eyebrow,
-                      style: const TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: 1.4,
-                        color: Color(0xFF666663),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      title,
-                      style: const TextStyle(
-                        fontFamily: 'InstrumentSerif',
-                        fontSize: 48,
-                        height: 1.0,
-                        letterSpacing: -0.5,
-                        color: Color(0xFF151515),
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      subtitle,
-                      style: const TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        height: 1.4,
-                        color: Color(0xFF666663),
-                      ),
+                    AuthHeroHeader(
+                      eyebrow: eyebrow,
+                      title: title,
+                      subtitle: subtitle,
                     ),
                     const SizedBox(height: 28),
 

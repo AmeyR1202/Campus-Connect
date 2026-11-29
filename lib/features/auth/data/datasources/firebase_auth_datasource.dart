@@ -22,6 +22,12 @@ abstract interface class FirebaseAuthDataSource {
   Future<void> sendEmailVerification();
   Future<bool> reloadAndCheckEmailVerified();
   Future<void> sendPasswordResetEmail({required String email});
+  Future<void> applyActionCode(String oobCode);
+  Future<String> verifyPasswordResetCode(String oobCode);
+  Future<void> confirmPasswordReset({
+    required String oobCode,
+    required String newPassword,
+  });
   Future<void> logOut();
   Future<void> deleteAccount();
 }
@@ -99,13 +105,21 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
 
   @override
   Future<UserCredential> signInWithApple() {
-    throw UnimplementedError('Apple Sign-in will be configured next');
+    throw const AuthServerFailure('Apple Sign-In will be available soon.');
   }
+
+  ActionCodeSettings get _actionCodeSettings => ActionCodeSettings(
+    url: 'https://campusconnect-1202.firebaseapp.com',
+    handleCodeInApp: true,
+    androidPackageName: 'com.example.campus_connect',
+    androidInstallApp: true,
+    iOSBundleId: 'com.example.campusConnect',
+  );
 
   @override
   Future<void> sendEmailVerification() async {
     final user = _firebaseAuth.currentUser;
-    await user?.sendEmailVerification();
+    await user?.sendEmailVerification(_actionCodeSettings);
   }
 
   @override
@@ -120,7 +134,32 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
 
   @override
   Future<void> sendPasswordResetEmail({required String email}) {
-    return _firebaseAuth.sendPasswordResetEmail(email: email);
+    return _firebaseAuth.sendPasswordResetEmail(
+      email: email,
+      actionCodeSettings: _actionCodeSettings,
+    );
+  }
+
+  @override
+  Future<void> applyActionCode(String oobCode) async {
+    await _firebaseAuth.applyActionCode(oobCode);
+    await _firebaseAuth.currentUser?.reload();
+  }
+
+  @override
+  Future<String> verifyPasswordResetCode(String oobCode) {
+    return _firebaseAuth.verifyPasswordResetCode(oobCode);
+  }
+
+  @override
+  Future<void> confirmPasswordReset({
+    required String oobCode,
+    required String newPassword,
+  }) {
+    return _firebaseAuth.confirmPasswordReset(
+      code: oobCode,
+      newPassword: newPassword,
+    );
   }
 
   @override

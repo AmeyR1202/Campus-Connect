@@ -51,3 +51,15 @@ class SocialSignInCancelledFailure extends AuthFailures {
     super.message = 'Sign-in was cancelled by user.',
   ]);
 }
+
+class ExpiredActionCodeFailure extends AuthFailures {
+  const ExpiredActionCodeFailure([
+    super.message = 'This link has expired. Please request a new one.',
+  ]);
+}
+
+class InvalidActionCodeFailure extends AuthFailures {
+  const InvalidActionCodeFailure([
+    super.message = 'This link is invalid or has already been used.',
+  ]);
+}

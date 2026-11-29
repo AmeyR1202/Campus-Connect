@@ -4,7 +4,9 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:campus_connect/core/entities/user_entity.dart';
 import 'package:campus_connect/features/auth/domain/repositories/auth_repository.dart';
 import 'package:campus_connect/features/auth/domain/usecases/apple_sign_in_usecase.dart';
+import 'package:campus_connect/features/auth/domain/usecases/apply_email_verification_code_usecase.dart';
 import 'package:campus_connect/features/auth/domain/usecases/check_email_verified_usecase.dart';
+import 'package:campus_connect/features/auth/domain/usecases/confirm_password_reset_usecase.dart';
 import 'package:campus_connect/features/auth/domain/usecases/delete_account_usecase.dart';
 import 'package:campus_connect/features/auth/domain/usecases/get_current_user_usecase.dart';
 import 'package:campus_connect/features/auth/domain/usecases/google_sign_in_usecase.dart';
@@ -13,13 +15,16 @@ import 'package:campus_connect/features/auth/domain/usecases/log_out_usecase.dar
 import 'package:campus_connect/features/auth/domain/usecases/send_email_verification_usecase.dart';
 import 'package:campus_connect/features/auth/domain/usecases/send_password_reset_email_usecase.dart';
 import 'package:campus_connect/features/auth/domain/usecases/sign_up_usecase.dart';
+import 'package:campus_connect/features/auth/domain/usecases/verify_password_reset_code_usecase.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final AppleSignInUsecase _appleSignInUsecase;
+  final ApplyEmailVerificationCodeUsecase _applyEmailVerificationCodeUsecase;
   final CheckEmailVerifiedUsecase _checkEmailVerifiedUsecase;
+  final ConfirmPasswordResetUsecase _confirmPasswordResetUsecase;
   final DeleteAccountUsecase _deleteAccountUsecase;
   final GetCurrentUserUsecase _getCurrentUserUsecase;
   final GoogleSignInUsecase _googleSignInUsecase;
@@ -28,12 +33,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   final SendEmailVerificationUsecase _sendEmailVerificationUsecase;
   final SendPasswordResetEmailUsecase _sendPasswordResetEmailUsecase;
   final SignUpUsecase _signUpUsecase;
+  final VerifyPasswordResetCodeUsecase _verifyPasswordResetCodeUsecase;
   final AuthRepository _authRepository;
   StreamSubscription<UserEntity?>? _authSubscription;
 
   AuthBloc({
     required this._appleSignInUsecase,
+    required this._applyEmailVerificationCodeUsecase,
     required this._checkEmailVerifiedUsecase,
+    required this._confirmPasswordResetUsecase,
     required this._deleteAccountUsecase,
     required this._getCurrentUserUsecase,
     required this._googleSignInUsecase,
@@ -42,6 +50,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required this._sendEmailVerificationUsecase,
     required this._sendPasswordResetEmailUsecase,
     required this._signUpUsecase,
+    required this._verifyPasswordResetCodeUsecase,
     required this._authRepository,
   }) : super(const AuthState.initial()) {
     // 1. Splash Check
@@ -59,6 +68,18 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<SendEmailVerificationSubmitted>(_onSendEmailVerificationSubmitted);
     on<CheckEmailVerifiedSubmitted>(_onCheckEmailVerifiedSubmitted);
     on<SendPasswordResetSubmitted>(_onSendPasswordResetSubmitted);
+    on<VerifyEmailCodeSubmitted>(
+      _onVerifyEmailCodeSubmitted,
+      transformer: droppable(),
+    );
+    on<VerifyPasswordResetCodeSubmitted>(
+      _onVerifyPasswordResetCodeSubmitted,
+      transformer: droppable(),
+    );
+    on<ConfirmPasswordResetSubmitted>(
+      _onConfirmPasswordResetSubmitted,
+      transformer: droppable(),
+    );
     // 4. Session & Stream
     on<LogoutSubmitted>(_onLogoutSubmitted);
     on<AuthStateChanged>(_onAuthStateChanged);
@@ -174,9 +195,55 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final result = await _sendPasswordResetEmailUsecase(email: event.email);
     result.fold(
       (failure) => emit(AuthState.failure(failure)),
-      (_) => emit(
-        const AuthState.unauthenticated(),
-      ), // Or a `passwordResetSent` state for UI confirmation
+      (_) => emit(const AuthState.unauthenticated()),
+    );
+  }
+
+  Future<void> _onVerifyEmailCodeSubmitted(
+    VerifyEmailCodeSubmitted event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthState.loading());
+    final result = await _applyEmailVerificationCodeUsecase(
+      oobCode: event.oobCode,
+    );
+    result.fold(
+      (failure) => emit(AuthState.failure(failure)),
+      (user) => emit(AuthState.emailVerified(user)),
+    );
+  }
+
+  Future<void> _onVerifyPasswordResetCodeSubmitted(
+    VerifyPasswordResetCodeSubmitted event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthState.loading());
+    final result = await _verifyPasswordResetCodeUsecase(
+      oobCode: event.oobCode,
+    );
+    result.fold(
+      (failure) => emit(AuthState.failure(failure)),
+      (email) => emit(
+        AuthState.passwordResetCodeVerified(
+          oobCode: event.oobCode,
+          email: email,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onConfirmPasswordResetSubmitted(
+    ConfirmPasswordResetSubmitted event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const AuthState.loading());
+    final result = await _confirmPasswordResetUsecase(
+      oobCode: event.oobCode,
+      newPassword: event.newPassword,
+    );
+    result.fold(
+      (failure) => emit(AuthState.failure(failure)),
+      (_) => emit(AuthState.passwordResetSuccess(email: event.email)),
     );
   }
 

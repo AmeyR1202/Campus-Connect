@@ -1,0 +1,126 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures:
+//
+// Collection: users
+// Document ID: {userId} (must match Firebase Auth UID: request.auth.uid)
+// Fields:
+//   - userId: string (required, immutable, must equal {userId} and request.auth.uid)
+//   - username: string (required, length 0..100; empty string allowed for social sign-in fallback)
+//   - email: string (required, length 0..320; empty string allowed if provider omits email, otherwise valid email format)
+//   - isEmailVerified: bool (required)
+//   - createdAt: timestamp (required, immutable)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if user owns the resource (document ID matches authenticated UID)
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Verify userId field matches document ID and authenticated UID on create
+    function uidUnchanged(userId) {
+      return request.resource.data.userId == userId &&
+             request.resource.data.userId == request.auth.uid;
+    }
+
+    // Ensure userId field is not modified on update
+    function uidNotModified() {
+      return request.resource.data.userId == resource.data.userId;
+    }
+
+    // Validate required fields exist in the incoming document
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string length bounds
+    function validStringLength(field, minLen, maxLen) {
+      return request.resource.data[field] is string &&
+             request.resource.data[field].size() >= minLen &&
+             request.resource.data[field].size() <= maxLen;
+    }
+
+    // Validate email format
+    function isValidEmail(email) {
+      return email is string &&
+             email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+
+    // Validate that immutable fields have not changed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidUser(data, userId) {
+      let allowedFields = ['userId', 'username', 'email', 'isEmailVerified', 'createdAt'];
+      return hasRequiredFields(allowedFields) &&
+             hasOnlyAllowedFields(allowedFields) &&
+             data.userId is string &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             validStringLength('username', 0, 100) &&
+             validStringLength('email', 0, 320) &&
+             (data.email == '' || isValidEmail(data.email)) &&
+             data.isEmailVerified is bool &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Owner-only single-document read; deny collection listing to prevent user/email enumeration
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      // Owner-only create with strict schema validation and UID consistency
+      allow create: if isOwner(userId) &&
+                       uidUnchanged(userId) &&
+                       isValidUser(request.resource.data, userId);
+
+      // Owner-only update with full schema validation and immutable field protection
+      allow update: if isOwner(userId) &&
+                       uidNotModified() &&
+                       areImmutableFieldsUnchanged(['userId', 'createdAt']) &&
+                       isValidUser(request.resource.data, userId);
+
+      // Owner-only delete (required for deleteAccount flow before Firebase Auth user deletion)
+      allow delete: if isOwner(userId);
+    }
+
+    // ===============================================================
+    // Default Deny Catch-All
+    // ===============================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

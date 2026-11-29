@@ -41,13 +41,16 @@ class _SplashPageState extends State<SplashPage>
   }
 
   void _evaluateNavigation(AuthState state) {
-    // Guard 1: Never navigate until the animation completes
-    if (!_animationCompleted) return;
+    // Guard 1: Never navigate until the animation completes and Splash is visible
+    if (!_animationCompleted || !(ModalRoute.of(context)?.isCurrent ?? false)) {
+      return;
+    }
     // Guard 2: React to the authoritative AuthBloc state
     state.whenOrNull(
       unauthenticated: () => context.router.replace(const OnboardingRoute()),
       unverified: (user) => context.router.replace(const VerifyEmailRoute()),
       authenticated: (user) => context.router.replace(const HomeRoute()),
+      emailVerified: (_) => context.router.replace(const AccountReadyRoute()),
       failure: (_) => context.router.replace(const OnboardingRoute()),
     );
   }

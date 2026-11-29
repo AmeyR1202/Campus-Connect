@@ -1,12 +1,14 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:campus_connect/core/forms/email_input.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
-import 'package:campus_connect/core/widgets/app_back_button.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/core/widgets/app_text_field.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_icon_badge.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/mail_sent_template.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -129,74 +131,19 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // 1. Top Navigation Bar
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: const [
-                          AppBackButton(),
-                          Text(
-                            'Campus\nConnect',
-                            textAlign: TextAlign.right,
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              height: 1.05,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.3,
-                              color: Color(0xFF151515),
-                            ),
-                          ),
-                        ],
-                      ),
+                      const AuthHeader(),
                       const SizedBox(height: 28),
 
                       // 2. Key Badge Icon
-                      Container(
-                        width: 52,
-                        height: 52,
-                        decoration: const BoxDecoration(
-                          color: Color(0xFFF3F3F1),
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(
-                          Icons.vpn_key_outlined,
-                          size: 22,
-                          color: Color(0xFF151515),
-                        ),
-                      ),
+                      const AuthIconBadge(icon: Icons.vpn_key_outlined),
                       const SizedBox(height: 24),
 
                       // 3. Hero Headline Block
-                      const Text(
-                        "LET'S GET YOU BACK IN",
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: 1.4,
-                          color: Color(0xFF666663),
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        'Forgot your\npassword?',
-                        style: TextStyle(
-                          fontFamily: 'InstrumentSerif',
-                          fontSize: 48,
-                          height: 1.0,
-                          letterSpacing: -0.5,
-                          color: Color(0xFF151515),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        "It happens. Enter your account email and we'll send you a link to reset your password.",
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontSize: 14,
-                          fontWeight: FontWeight.w400,
-                          height: 1.45,
-                          color: Color(0xFF666663),
-                        ),
+                      const AuthHeroHeader(
+                        eyebrow: "LET'S GET YOU BACK IN",
+                        title: 'Forgot your\npassword?',
+                        subtitle:
+                            "It happens. Enter your account email and we'll send you a link to reset your password.",
                       ),
                       const SizedBox(height: 28),
 

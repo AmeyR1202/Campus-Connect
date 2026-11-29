@@ -23,6 +23,16 @@ class AuthEvent with _$AuthEvent {
       CheckEmailVerifiedSubmitted;
   const factory AuthEvent.sendPasswordResetSubmitted({required String email}) =
       SendPasswordResetSubmitted;
+  const factory AuthEvent.verifyEmailCodeSubmitted({required String oobCode}) =
+      VerifyEmailCodeSubmitted;
+  const factory AuthEvent.verifyPasswordResetCodeSubmitted({
+    required String oobCode,
+  }) = VerifyPasswordResetCodeSubmitted;
+  const factory AuthEvent.confirmPasswordResetSubmitted({
+    required String oobCode,
+    required String newPassword,
+    required String email,
+  }) = ConfirmPasswordResetSubmitted;
   const factory AuthEvent.logoutSubmitted() = LogoutSubmitted;
   const factory AuthEvent.deleteAccountSubmitted() = DeleteAccountSubmitted;
   const factory AuthEvent.authStateChanged(UserEntity? user) = AuthStateChanged;

@@ -55,7 +55,7 @@ extension AuthEventPatterns on AuthEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AuthCheckRequested value)?  authCheckRequested,TResult Function( LoginSubmitted value)?  loginSubmitted,TResult Function( SignUpSubmitted value)?  signUpSubmitted,TResult Function( GoogleSignInSubmitted value)?  googleSignInSubmitted,TResult Function( AppleSignInSubmitted value)?  appleSignInSubmitted,TResult Function( SendEmailVerificationSubmitted value)?  sendEmailVerificationSubmitted,TResult Function( CheckEmailVerifiedSubmitted value)?  checkEmailVerifiedSubmitted,TResult Function( SendPasswordResetSubmitted value)?  sendPasswordResetSubmitted,TResult Function( LogoutSubmitted value)?  logoutSubmitted,TResult Function( DeleteAccountSubmitted value)?  deleteAccountSubmitted,TResult Function( AuthStateChanged value)?  authStateChanged,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( AuthCheckRequested value)?  authCheckRequested,TResult Function( LoginSubmitted value)?  loginSubmitted,TResult Function( SignUpSubmitted value)?  signUpSubmitted,TResult Function( GoogleSignInSubmitted value)?  googleSignInSubmitted,TResult Function( AppleSignInSubmitted value)?  appleSignInSubmitted,TResult Function( SendEmailVerificationSubmitted value)?  sendEmailVerificationSubmitted,TResult Function( CheckEmailVerifiedSubmitted value)?  checkEmailVerifiedSubmitted,TResult Function( SendPasswordResetSubmitted value)?  sendPasswordResetSubmitted,TResult Function( VerifyEmailCodeSubmitted value)?  verifyEmailCodeSubmitted,TResult Function( VerifyPasswordResetCodeSubmitted value)?  verifyPasswordResetCodeSubmitted,TResult Function( ConfirmPasswordResetSubmitted value)?  confirmPasswordResetSubmitted,TResult Function( LogoutSubmitted value)?  logoutSubmitted,TResult Function( DeleteAccountSubmitted value)?  deleteAccountSubmitted,TResult Function( AuthStateChanged value)?  authStateChanged,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case AuthCheckRequested() when authCheckRequested != null:
@@ -66,7 +66,10 @@ return googleSignInSubmitted(_that);case AppleSignInSubmitted() when appleSignIn
 return appleSignInSubmitted(_that);case SendEmailVerificationSubmitted() when sendEmailVerificationSubmitted != null:
 return sendEmailVerificationSubmitted(_that);case CheckEmailVerifiedSubmitted() when checkEmailVerifiedSubmitted != null:
 return checkEmailVerifiedSubmitted(_that);case SendPasswordResetSubmitted() when sendPasswordResetSubmitted != null:
-return sendPasswordResetSubmitted(_that);case LogoutSubmitted() when logoutSubmitted != null:
+return sendPasswordResetSubmitted(_that);case VerifyEmailCodeSubmitted() when verifyEmailCodeSubmitted != null:
+return verifyEmailCodeSubmitted(_that);case VerifyPasswordResetCodeSubmitted() when verifyPasswordResetCodeSubmitted != null:
+return verifyPasswordResetCodeSubmitted(_that);case ConfirmPasswordResetSubmitted() when confirmPasswordResetSubmitted != null:
+return confirmPasswordResetSubmitted(_that);case LogoutSubmitted() when logoutSubmitted != null:
 return logoutSubmitted(_that);case DeleteAccountSubmitted() when deleteAccountSubmitted != null:
 return deleteAccountSubmitted(_that);case AuthStateChanged() when authStateChanged != null:
 return authStateChanged(_that);case _:
@@ -87,7 +90,7 @@ return authStateChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AuthCheckRequested value)  authCheckRequested,required TResult Function( LoginSubmitted value)  loginSubmitted,required TResult Function( SignUpSubmitted value)  signUpSubmitted,required TResult Function( GoogleSignInSubmitted value)  googleSignInSubmitted,required TResult Function( AppleSignInSubmitted value)  appleSignInSubmitted,required TResult Function( SendEmailVerificationSubmitted value)  sendEmailVerificationSubmitted,required TResult Function( CheckEmailVerifiedSubmitted value)  checkEmailVerifiedSubmitted,required TResult Function( SendPasswordResetSubmitted value)  sendPasswordResetSubmitted,required TResult Function( LogoutSubmitted value)  logoutSubmitted,required TResult Function( DeleteAccountSubmitted value)  deleteAccountSubmitted,required TResult Function( AuthStateChanged value)  authStateChanged,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( AuthCheckRequested value)  authCheckRequested,required TResult Function( LoginSubmitted value)  loginSubmitted,required TResult Function( SignUpSubmitted value)  signUpSubmitted,required TResult Function( GoogleSignInSubmitted value)  googleSignInSubmitted,required TResult Function( AppleSignInSubmitted value)  appleSignInSubmitted,required TResult Function( SendEmailVerificationSubmitted value)  sendEmailVerificationSubmitted,required TResult Function( CheckEmailVerifiedSubmitted value)  checkEmailVerifiedSubmitted,required TResult Function( SendPasswordResetSubmitted value)  sendPasswordResetSubmitted,required TResult Function( VerifyEmailCodeSubmitted value)  verifyEmailCodeSubmitted,required TResult Function( VerifyPasswordResetCodeSubmitted value)  verifyPasswordResetCodeSubmitted,required TResult Function( ConfirmPasswordResetSubmitted value)  confirmPasswordResetSubmitted,required TResult Function( LogoutSubmitted value)  logoutSubmitted,required TResult Function( DeleteAccountSubmitted value)  deleteAccountSubmitted,required TResult Function( AuthStateChanged value)  authStateChanged,}){
 final _that = this;
 switch (_that) {
 case AuthCheckRequested():
@@ -98,7 +101,10 @@ return googleSignInSubmitted(_that);case AppleSignInSubmitted():
 return appleSignInSubmitted(_that);case SendEmailVerificationSubmitted():
 return sendEmailVerificationSubmitted(_that);case CheckEmailVerifiedSubmitted():
 return checkEmailVerifiedSubmitted(_that);case SendPasswordResetSubmitted():
-return sendPasswordResetSubmitted(_that);case LogoutSubmitted():
+return sendPasswordResetSubmitted(_that);case VerifyEmailCodeSubmitted():
+return verifyEmailCodeSubmitted(_that);case VerifyPasswordResetCodeSubmitted():
+return verifyPasswordResetCodeSubmitted(_that);case ConfirmPasswordResetSubmitted():
+return confirmPasswordResetSubmitted(_that);case LogoutSubmitted():
 return logoutSubmitted(_that);case DeleteAccountSubmitted():
 return deleteAccountSubmitted(_that);case AuthStateChanged():
 return authStateChanged(_that);case _:
@@ -118,7 +124,7 @@ return authStateChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AuthCheckRequested value)?  authCheckRequested,TResult? Function( LoginSubmitted value)?  loginSubmitted,TResult? Function( SignUpSubmitted value)?  signUpSubmitted,TResult? Function( GoogleSignInSubmitted value)?  googleSignInSubmitted,TResult? Function( AppleSignInSubmitted value)?  appleSignInSubmitted,TResult? Function( SendEmailVerificationSubmitted value)?  sendEmailVerificationSubmitted,TResult? Function( CheckEmailVerifiedSubmitted value)?  checkEmailVerifiedSubmitted,TResult? Function( SendPasswordResetSubmitted value)?  sendPasswordResetSubmitted,TResult? Function( LogoutSubmitted value)?  logoutSubmitted,TResult? Function( DeleteAccountSubmitted value)?  deleteAccountSubmitted,TResult? Function( AuthStateChanged value)?  authStateChanged,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( AuthCheckRequested value)?  authCheckRequested,TResult? Function( LoginSubmitted value)?  loginSubmitted,TResult? Function( SignUpSubmitted value)?  signUpSubmitted,TResult? Function( GoogleSignInSubmitted value)?  googleSignInSubmitted,TResult? Function( AppleSignInSubmitted value)?  appleSignInSubmitted,TResult? Function( SendEmailVerificationSubmitted value)?  sendEmailVerificationSubmitted,TResult? Function( CheckEmailVerifiedSubmitted value)?  checkEmailVerifiedSubmitted,TResult? Function( SendPasswordResetSubmitted value)?  sendPasswordResetSubmitted,TResult? Function( VerifyEmailCodeSubmitted value)?  verifyEmailCodeSubmitted,TResult? Function( VerifyPasswordResetCodeSubmitted value)?  verifyPasswordResetCodeSubmitted,TResult? Function( ConfirmPasswordResetSubmitted value)?  confirmPasswordResetSubmitted,TResult? Function( LogoutSubmitted value)?  logoutSubmitted,TResult? Function( DeleteAccountSubmitted value)?  deleteAccountSubmitted,TResult? Function( AuthStateChanged value)?  authStateChanged,}){
 final _that = this;
 switch (_that) {
 case AuthCheckRequested() when authCheckRequested != null:
@@ -129,7 +135,10 @@ return googleSignInSubmitted(_that);case AppleSignInSubmitted() when appleSignIn
 return appleSignInSubmitted(_that);case SendEmailVerificationSubmitted() when sendEmailVerificationSubmitted != null:
 return sendEmailVerificationSubmitted(_that);case CheckEmailVerifiedSubmitted() when checkEmailVerifiedSubmitted != null:
 return checkEmailVerifiedSubmitted(_that);case SendPasswordResetSubmitted() when sendPasswordResetSubmitted != null:
-return sendPasswordResetSubmitted(_that);case LogoutSubmitted() when logoutSubmitted != null:
+return sendPasswordResetSubmitted(_that);case VerifyEmailCodeSubmitted() when verifyEmailCodeSubmitted != null:
+return verifyEmailCodeSubmitted(_that);case VerifyPasswordResetCodeSubmitted() when verifyPasswordResetCodeSubmitted != null:
+return verifyPasswordResetCodeSubmitted(_that);case ConfirmPasswordResetSubmitted() when confirmPasswordResetSubmitted != null:
+return confirmPasswordResetSubmitted(_that);case LogoutSubmitted() when logoutSubmitted != null:
 return logoutSubmitted(_that);case DeleteAccountSubmitted() when deleteAccountSubmitted != null:
 return deleteAccountSubmitted(_that);case AuthStateChanged() when authStateChanged != null:
 return authStateChanged(_that);case _:
@@ -149,7 +158,7 @@ return authStateChanged(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  authCheckRequested,TResult Function( String email,  String password)?  loginSubmitted,TResult Function( String username,  String email,  String password)?  signUpSubmitted,TResult Function()?  googleSignInSubmitted,TResult Function()?  appleSignInSubmitted,TResult Function()?  sendEmailVerificationSubmitted,TResult Function()?  checkEmailVerifiedSubmitted,TResult Function( String email)?  sendPasswordResetSubmitted,TResult Function()?  logoutSubmitted,TResult Function()?  deleteAccountSubmitted,TResult Function( UserEntity? user)?  authStateChanged,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  authCheckRequested,TResult Function( String email,  String password)?  loginSubmitted,TResult Function( String username,  String email,  String password)?  signUpSubmitted,TResult Function()?  googleSignInSubmitted,TResult Function()?  appleSignInSubmitted,TResult Function()?  sendEmailVerificationSubmitted,TResult Function()?  checkEmailVerifiedSubmitted,TResult Function( String email)?  sendPasswordResetSubmitted,TResult Function( String oobCode)?  verifyEmailCodeSubmitted,TResult Function( String oobCode)?  verifyPasswordResetCodeSubmitted,TResult Function( String oobCode,  String newPassword,  String email)?  confirmPasswordResetSubmitted,TResult Function()?  logoutSubmitted,TResult Function()?  deleteAccountSubmitted,TResult Function( UserEntity? user)?  authStateChanged,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case AuthCheckRequested() when authCheckRequested != null:
 return authCheckRequested();case LoginSubmitted() when loginSubmitted != null:
@@ -159,7 +168,10 @@ return googleSignInSubmitted();case AppleSignInSubmitted() when appleSignInSubmi
 return appleSignInSubmitted();case SendEmailVerificationSubmitted() when sendEmailVerificationSubmitted != null:
 return sendEmailVerificationSubmitted();case CheckEmailVerifiedSubmitted() when checkEmailVerifiedSubmitted != null:
 return checkEmailVerifiedSubmitted();case SendPasswordResetSubmitted() when sendPasswordResetSubmitted != null:
-return sendPasswordResetSubmitted(_that.email);case LogoutSubmitted() when logoutSubmitted != null:
+return sendPasswordResetSubmitted(_that.email);case VerifyEmailCodeSubmitted() when verifyEmailCodeSubmitted != null:
+return verifyEmailCodeSubmitted(_that.oobCode);case VerifyPasswordResetCodeSubmitted() when verifyPasswordResetCodeSubmitted != null:
+return verifyPasswordResetCodeSubmitted(_that.oobCode);case ConfirmPasswordResetSubmitted() when confirmPasswordResetSubmitted != null:
+return confirmPasswordResetSubmitted(_that.oobCode,_that.newPassword,_that.email);case LogoutSubmitted() when logoutSubmitted != null:
 return logoutSubmitted();case DeleteAccountSubmitted() when deleteAccountSubmitted != null:
 return deleteAccountSubmitted();case AuthStateChanged() when authStateChanged != null:
 return authStateChanged(_that.user);case _:
@@ -180,7 +192,7 @@ return authStateChanged(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  authCheckRequested,required TResult Function( String email,  String password)  loginSubmitted,required TResult Function( String username,  String email,  String password)  signUpSubmitted,required TResult Function()  googleSignInSubmitted,required TResult Function()  appleSignInSubmitted,required TResult Function()  sendEmailVerificationSubmitted,required TResult Function()  checkEmailVerifiedSubmitted,required TResult Function( String email)  sendPasswordResetSubmitted,required TResult Function()  logoutSubmitted,required TResult Function()  deleteAccountSubmitted,required TResult Function( UserEntity? user)  authStateChanged,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  authCheckRequested,required TResult Function( String email,  String password)  loginSubmitted,required TResult Function( String username,  String email,  String password)  signUpSubmitted,required TResult Function()  googleSignInSubmitted,required TResult Function()  appleSignInSubmitted,required TResult Function()  sendEmailVerificationSubmitted,required TResult Function()  checkEmailVerifiedSubmitted,required TResult Function( String email)  sendPasswordResetSubmitted,required TResult Function( String oobCode)  verifyEmailCodeSubmitted,required TResult Function( String oobCode)  verifyPasswordResetCodeSubmitted,required TResult Function( String oobCode,  String newPassword,  String email)  confirmPasswordResetSubmitted,required TResult Function()  logoutSubmitted,required TResult Function()  deleteAccountSubmitted,required TResult Function( UserEntity? user)  authStateChanged,}) {final _that = this;
 switch (_that) {
 case AuthCheckRequested():
 return authCheckRequested();case LoginSubmitted():
@@ -190,7 +202,10 @@ return googleSignInSubmitted();case AppleSignInSubmitted():
 return appleSignInSubmitted();case SendEmailVerificationSubmitted():
 return sendEmailVerificationSubmitted();case CheckEmailVerifiedSubmitted():
 return checkEmailVerifiedSubmitted();case SendPasswordResetSubmitted():
-return sendPasswordResetSubmitted(_that.email);case LogoutSubmitted():
+return sendPasswordResetSubmitted(_that.email);case VerifyEmailCodeSubmitted():
+return verifyEmailCodeSubmitted(_that.oobCode);case VerifyPasswordResetCodeSubmitted():
+return verifyPasswordResetCodeSubmitted(_that.oobCode);case ConfirmPasswordResetSubmitted():
+return confirmPasswordResetSubmitted(_that.oobCode,_that.newPassword,_that.email);case LogoutSubmitted():
 return logoutSubmitted();case DeleteAccountSubmitted():
 return deleteAccountSubmitted();case AuthStateChanged():
 return authStateChanged(_that.user);case _:
@@ -210,7 +225,7 @@ return authStateChanged(_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  authCheckRequested,TResult? Function( String email,  String password)?  loginSubmitted,TResult? Function( String username,  String email,  String password)?  signUpSubmitted,TResult? Function()?  googleSignInSubmitted,TResult? Function()?  appleSignInSubmitted,TResult? Function()?  sendEmailVerificationSubmitted,TResult? Function()?  checkEmailVerifiedSubmitted,TResult? Function( String email)?  sendPasswordResetSubmitted,TResult? Function()?  logoutSubmitted,TResult? Function()?  deleteAccountSubmitted,TResult? Function( UserEntity? user)?  authStateChanged,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  authCheckRequested,TResult? Function( String email,  String password)?  loginSubmitted,TResult? Function( String username,  String email,  String password)?  signUpSubmitted,TResult? Function()?  googleSignInSubmitted,TResult? Function()?  appleSignInSubmitted,TResult? Function()?  sendEmailVerificationSubmitted,TResult? Function()?  checkEmailVerifiedSubmitted,TResult? Function( String email)?  sendPasswordResetSubmitted,TResult? Function( String oobCode)?  verifyEmailCodeSubmitted,TResult? Function( String oobCode)?  verifyPasswordResetCodeSubmitted,TResult? Function( String oobCode,  String newPassword,  String email)?  confirmPasswordResetSubmitted,TResult? Function()?  logoutSubmitted,TResult? Function()?  deleteAccountSubmitted,TResult? Function( UserEntity? user)?  authStateChanged,}) {final _that = this;
 switch (_that) {
 case AuthCheckRequested() when authCheckRequested != null:
 return authCheckRequested();case LoginSubmitted() when loginSubmitted != null:
@@ -220,7 +235,10 @@ return googleSignInSubmitted();case AppleSignInSubmitted() when appleSignInSubmi
 return appleSignInSubmitted();case SendEmailVerificationSubmitted() when sendEmailVerificationSubmitted != null:
 return sendEmailVerificationSubmitted();case CheckEmailVerifiedSubmitted() when checkEmailVerifiedSubmitted != null:
 return checkEmailVerifiedSubmitted();case SendPasswordResetSubmitted() when sendPasswordResetSubmitted != null:
-return sendPasswordResetSubmitted(_that.email);case LogoutSubmitted() when logoutSubmitted != null:
+return sendPasswordResetSubmitted(_that.email);case VerifyEmailCodeSubmitted() when verifyEmailCodeSubmitted != null:
+return verifyEmailCodeSubmitted(_that.oobCode);case VerifyPasswordResetCodeSubmitted() when verifyPasswordResetCodeSubmitted != null:
+return verifyPasswordResetCodeSubmitted(_that.oobCode);case ConfirmPasswordResetSubmitted() when confirmPasswordResetSubmitted != null:
+return confirmPasswordResetSubmitted(_that.oobCode,_that.newPassword,_that.email);case LogoutSubmitted() when logoutSubmitted != null:
 return logoutSubmitted();case DeleteAccountSubmitted() when deleteAccountSubmitted != null:
 return deleteAccountSubmitted();case AuthStateChanged() when authStateChanged != null:
 return authStateChanged(_that.user);case _:
@@ -588,6 +606,208 @@ class _$SendPasswordResetSubmittedCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') $Res call({Object? email = null,}) {
   return _then(SendPasswordResetSubmitted(
 email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class VerifyEmailCodeSubmitted implements AuthEvent {
+  const VerifyEmailCodeSubmitted({required this.oobCode});
+  
+
+ final  String oobCode;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$VerifyEmailCodeSubmittedCopyWith<VerifyEmailCodeSubmitted> get copyWith => _$VerifyEmailCodeSubmittedCopyWithImpl<VerifyEmailCodeSubmitted>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerifyEmailCodeSubmitted&&(identical(other.oobCode, oobCode) || other.oobCode == oobCode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,oobCode);
+
+@override
+String toString() {
+  return 'AuthEvent.verifyEmailCodeSubmitted(oobCode: $oobCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $VerifyEmailCodeSubmittedCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory $VerifyEmailCodeSubmittedCopyWith(VerifyEmailCodeSubmitted value, $Res Function(VerifyEmailCodeSubmitted) _then) = _$VerifyEmailCodeSubmittedCopyWithImpl;
+@useResult
+$Res call({
+ String oobCode
+});
+
+
+
+
+}
+/// @nodoc
+class _$VerifyEmailCodeSubmittedCopyWithImpl<$Res>
+    implements $VerifyEmailCodeSubmittedCopyWith<$Res> {
+  _$VerifyEmailCodeSubmittedCopyWithImpl(this._self, this._then);
+
+  final VerifyEmailCodeSubmitted _self;
+  final $Res Function(VerifyEmailCodeSubmitted) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? oobCode = null,}) {
+  return _then(VerifyEmailCodeSubmitted(
+oobCode: null == oobCode ? _self.oobCode : oobCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class VerifyPasswordResetCodeSubmitted implements AuthEvent {
+  const VerifyPasswordResetCodeSubmitted({required this.oobCode});
+  
+
+ final  String oobCode;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$VerifyPasswordResetCodeSubmittedCopyWith<VerifyPasswordResetCodeSubmitted> get copyWith => _$VerifyPasswordResetCodeSubmittedCopyWithImpl<VerifyPasswordResetCodeSubmitted>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VerifyPasswordResetCodeSubmitted&&(identical(other.oobCode, oobCode) || other.oobCode == oobCode));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,oobCode);
+
+@override
+String toString() {
+  return 'AuthEvent.verifyPasswordResetCodeSubmitted(oobCode: $oobCode)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $VerifyPasswordResetCodeSubmittedCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory $VerifyPasswordResetCodeSubmittedCopyWith(VerifyPasswordResetCodeSubmitted value, $Res Function(VerifyPasswordResetCodeSubmitted) _then) = _$VerifyPasswordResetCodeSubmittedCopyWithImpl;
+@useResult
+$Res call({
+ String oobCode
+});
+
+
+
+
+}
+/// @nodoc
+class _$VerifyPasswordResetCodeSubmittedCopyWithImpl<$Res>
+    implements $VerifyPasswordResetCodeSubmittedCopyWith<$Res> {
+  _$VerifyPasswordResetCodeSubmittedCopyWithImpl(this._self, this._then);
+
+  final VerifyPasswordResetCodeSubmitted _self;
+  final $Res Function(VerifyPasswordResetCodeSubmitted) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? oobCode = null,}) {
+  return _then(VerifyPasswordResetCodeSubmitted(
+oobCode: null == oobCode ? _self.oobCode : oobCode // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class ConfirmPasswordResetSubmitted implements AuthEvent {
+  const ConfirmPasswordResetSubmitted({required this.oobCode, required this.newPassword, required this.email});
+  
+
+ final  String oobCode;
+ final  String newPassword;
+ final  String email;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ConfirmPasswordResetSubmittedCopyWith<ConfirmPasswordResetSubmitted> get copyWith => _$ConfirmPasswordResetSubmittedCopyWithImpl<ConfirmPasswordResetSubmitted>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ConfirmPasswordResetSubmitted&&(identical(other.oobCode, oobCode) || other.oobCode == oobCode)&&(identical(other.newPassword, newPassword) || other.newPassword == newPassword)&&(identical(other.email, email) || other.email == email));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,oobCode,newPassword,email);
+
+@override
+String toString() {
+  return 'AuthEvent.confirmPasswordResetSubmitted(oobCode: $oobCode, newPassword: $newPassword, email: $email)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $ConfirmPasswordResetSubmittedCopyWith<$Res> implements $AuthEventCopyWith<$Res> {
+  factory $ConfirmPasswordResetSubmittedCopyWith(ConfirmPasswordResetSubmitted value, $Res Function(ConfirmPasswordResetSubmitted) _then) = _$ConfirmPasswordResetSubmittedCopyWithImpl;
+@useResult
+$Res call({
+ String oobCode, String newPassword, String email
+});
+
+
+
+
+}
+/// @nodoc
+class _$ConfirmPasswordResetSubmittedCopyWithImpl<$Res>
+    implements $ConfirmPasswordResetSubmittedCopyWith<$Res> {
+  _$ConfirmPasswordResetSubmittedCopyWithImpl(this._self, this._then);
+
+  final ConfirmPasswordResetSubmitted _self;
+  final $Res Function(ConfirmPasswordResetSubmitted) _then;
+
+/// Create a copy of AuthEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? oobCode = null,Object? newPassword = null,Object? email = null,}) {
+  return _then(ConfirmPasswordResetSubmitted(
+oobCode: null == oobCode ? _self.oobCode : oobCode // ignore: cast_nullable_to_non_nullable
+as String,newPassword: null == newPassword ? _self.newPassword : newPassword // ignore: cast_nullable_to_non_nullable
+as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }

@@ -42,6 +42,22 @@ abstract interface class AuthRepository {
     required String email,
   });
 
+  /// Applies an email verification out-of-band code received via deep link.
+  Future<Either<AuthFailures, UserEntity?>> applyEmailVerificationCode({
+    required String oobCode,
+  });
+
+  /// Verifies a password reset out-of-band code and returns the account email.
+  Future<Either<AuthFailures, String>> verifyPasswordResetCode({
+    required String oobCode,
+  });
+
+  /// Completes password reset using the validated code and new password.
+  Future<Either<AuthFailures, Unit>> confirmPasswordReset({
+    required String oobCode,
+    required String newPassword,
+  });
+
   /// Signs out of all active sessions.
   Future<Either<AuthFailures, Unit>> logout();
 
