@@ -9,6 +9,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 abstract interface class FirebaseAuthDataSource {
   Stream<User?> get authStateChanges;
   User? get currentUser;
+  Future<User?> reloadCurrentUser();
   Future<UserCredential> signUpWithEmailAndPassword({
     required String email,
     required String password,
@@ -50,6 +51,14 @@ class FirebaseAuthDataSourceImpl implements FirebaseAuthDataSource {
 
   @override
   User? get currentUser => _firebaseAuth.currentUser;
+
+  @override
+  Future<User?> reloadCurrentUser() async {
+    final user = _firebaseAuth.currentUser;
+    if (user == null) return null;
+    await user.reload();
+    return _firebaseAuth.currentUser;
+  }
 
   @override
   Future<UserCredential> signUpWithEmailAndPassword({

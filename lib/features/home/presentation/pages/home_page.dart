@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
-import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
@@ -14,13 +13,6 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user = context.select<AuthBloc, ({String name, String email})>(
-      (bloc) => bloc.state.maybeWhen(
-        authenticated: (u) => (name: u.username, email: u.email),
-        orElse: () => (name: '', email: ''),
-      ),
-    );
-
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
           ModalRoute.of(context)?.isCurrent ?? false,
@@ -33,67 +25,69 @@ class HomePage extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: AppColors.pureWhite,
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Campus Connect',
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: -0.3,
-                    color: Color(0xFF151515),
+        appBar: AppBar(
+          backgroundColor: AppColors.pureWhite,
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          title: const Text(
+            'Campus Connect',
+            style: TextStyle(
+              fontFamily: 'Inter',
+              fontSize: 18,
+              fontWeight: FontWeight.w700,
+              letterSpacing: -0.3,
+              color: Color(0xFF151515),
+            ),
+          ),
+          actions: [
+            IconButton(
+              tooltip: 'Log out',
+              icon: const Icon(
+                Icons.logout_rounded,
+                size: 20,
+                color: Color(0xFF151515),
+              ),
+              onPressed: () {
+                context.read<AuthBloc>().add(const LogoutSubmitted());
+              },
+            ),
+            const SizedBox(width: 8),
+          ],
+        ),
+        body: const SafeArea(
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.space_dashboard_outlined,
+                    size: 40,
+                    color: Color(0xFF8E8E8A),
                   ),
-                ),
-                const Spacer(),
-                const Text(
-                  'SIGNED IN',
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.4,
-                    color: Color(0xFF666663),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  user.name.isNotEmpty
-                      ? 'Welcome,\n${user.name}.'
-                      : 'Welcome to\nCampus.',
-                  style: const TextStyle(
-                    fontFamily: 'InstrumentSerif',
-                    fontSize: 48,
-                    height: 1.0,
-                    letterSpacing: -0.5,
-                    color: Color(0xFF151515),
-                  ),
-                ),
-                if (user.email.isNotEmpty) ...[
-                  const SizedBox(height: 12),
+                  SizedBox(height: 16),
                   Text(
-                    user.email,
-                    style: const TextStyle(
+                    'Home',
+                    style: TextStyle(
+                      fontFamily: 'InstrumentSerif',
+                      fontSize: 36,
+                      height: 1.05,
+                      color: Color(0xFF151515),
+                    ),
+                  ),
+                  SizedBox(height: 8),
+                  Text(
+                    'Your campus feed and schedule are coming soon.',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 14,
                       color: Color(0xFF666663),
                     ),
                   ),
                 ],
-                const Spacer(),
-                AppButton(
-                  text: 'Log out',
-                  variant: AppButtonVariant.dark,
-                  onPressed: () {
-                    context.read<AuthBloc>().add(const LogoutSubmitted());
-                  },
-                ),
-                const SizedBox(height: 16),
-              ],
+              ),
             ),
           ),
         ),
@@ -101,4 +95,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-

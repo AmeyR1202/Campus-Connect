@@ -66,7 +66,10 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<AppleSignInSubmitted>(_onAppleSignInSubmitted, transformer: droppable());
     // 3. Verification & Recovery
     on<SendEmailVerificationSubmitted>(_onSendEmailVerificationSubmitted);
-    on<CheckEmailVerifiedSubmitted>(_onCheckEmailVerifiedSubmitted);
+    on<CheckEmailVerifiedSubmitted>(
+      _onCheckEmailVerifiedSubmitted,
+      transformer: droppable(),
+    );
     on<SendPasswordResetSubmitted>(_onSendPasswordResetSubmitted);
     on<VerifyEmailCodeSubmitted>(
       _onVerifyEmailCodeSubmitted,
@@ -174,15 +177,22 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     CheckEmailVerifiedSubmitted event,
     Emitter<AuthState> emit,
   ) async {
+    final unverifiedUser = state.whenOrNull(unverified: (user) => user);
+    if (unverifiedUser == null) return;
+
+    emit(const AuthState.loading());
     final result = await _checkEmailVerifiedUsecase();
-    result.fold((failure) => null, (isVerified) {
+    result.fold((_) => emit(AuthState.unverified(unverifiedUser)), (
+      isVerified,
+    ) {
       if (isVerified) {
-        state.maybeWhen(
-          unverified: (user) => emit(
-            AuthState.authenticated(user.copyWith(isEmailVerified: true)),
+        emit(
+          AuthState.authenticated(
+            unverifiedUser.copyWith(isEmailVerified: true),
           ),
-          orElse: () {},
         );
+      } else {
+        emit(AuthState.unverified(unverifiedUser));
       }
     });
   }

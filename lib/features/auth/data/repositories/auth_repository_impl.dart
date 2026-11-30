@@ -55,13 +55,15 @@ class AuthRepositoryImpl implements AuthRepository {
   Stream<UserEntity?> get authStateChanges {
     return _authDataSource.authStateChanges.asyncMap((firebaseUser) async {
       if (firebaseUser == null) return null;
+      final refreshedUser = await _reloadOrSignOutIfInvalid(firebaseUser);
+      if (refreshedUser == null) return null;
       try {
-        final profile = await _userDataSource.getUserProfile(firebaseUser.uid);
-        return _resolveUser(profile, firebaseUser);
+        final profile = await _userDataSource.getUserProfile(refreshedUser.uid);
+        return _resolveUser(profile, refreshedUser);
       } catch (_) {
         // Fall back to FirebaseAuth user if Firestore read fails/times out
       }
-      return UserModel.fromFirebaseUser(firebaseUser);
+      return UserModel.fromFirebaseUser(refreshedUser);
     });
   }
 
@@ -107,12 +109,47 @@ class AuthRepositoryImpl implements AuthRepository {
         return null; // means no active session
       }
 
+      final refreshedUser = await _reloadOrSignOutIfInvalid(firebaseUser);
+      if (refreshedUser == null) {
+        return null;
+      }
+
       final userProfile = await _userDataSource.getUserProfile(
-        firebaseUser.uid,
+        refreshedUser.uid,
       );
-      return _resolveUser(userProfile, firebaseUser);
+      if (userProfile == null) {
+        await _authDataSource.logOut();
+        return null;
+      }
+      return _resolveUser(userProfile, refreshedUser);
     });
   }
+
+  /// Verifies a cached Firebase session against the server. Clears local
+  /// Firebase + Google sessions if the user was deleted/disabled/revoked,
+  /// while keeping cached sessions intact when offline.
+  Future<User?> _reloadOrSignOutIfInvalid(User fallbackUser) async {
+    try {
+      return await _authDataSource.reloadCurrentUser();
+    } on FirebaseAuthException catch (e) {
+      if (_isInvalidSessionCode(e.code)) {
+        try {
+          await _authDataSource.logOut();
+        } catch (_) {}
+        return null;
+      }
+      // Keep cached session intact when offline or facing transient errors.
+      return fallbackUser;
+    }
+  }
+
+  bool _isInvalidSessionCode(String code) => switch (code) {
+    'user-not-found' ||
+    'user-disabled' ||
+    'user-token-expired' ||
+    'invalid-user-token' => true,
+    _ => false,
+  };
 
   @override
   Future<Either<AuthFailures, UserEntity>> loginWithEmailAndPassword({
@@ -129,6 +166,15 @@ class AuthRepositoryImpl implements AuthRepository {
 
       if (firebaseUser == null) {
         throw const AuthServerFailure('User not found.');
+      }
+
+      // Send a fresh verification link if the student hasn't verified yet
+      if (!firebaseUser.emailVerified) {
+        try {
+          await _authDataSource.sendEmailVerification();
+        } catch (_) {
+          // Swallow transient rate-limit errors so user still reaches VerifyEmailPage
+        }
       }
 
       // fetch the full student profile

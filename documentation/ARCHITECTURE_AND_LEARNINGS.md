@@ -16,7 +16,9 @@ A comprehensive record of system architecture, design patterns, engineering prin
 5. [SOLID & DRY Principles in Practice](#4-solid--dry-principles-in-practice)
 6. [Critical Production Gotchas & Debugging Lessons](#5-the-deletion-order-constraint-security-rules)
    - [BUG-01: Unguarded `authStateChanges` Stream Error Freezing Splash Screen](#52-bug-01-unguarded-authstatechanges-stream-error-freezing-splash-screen)
+   - [BUG-02: Stale Cached Firebase / Google Session Surviving Console Account Deletion](#53-bug-02-stale-cached-firebase--google-session-surviving-console-account-deletion)
 7. [Store Policies, Security & Regulatory Compliance](#6-store-policies-security--regulatory-compliance)
+8. [In-App Auth Deep Linking (End-to-End Architecture)](#7-in-app-auth-deep-linking-end-to-end-architecture)
 
 ---
 
@@ -511,6 +513,23 @@ When deleting an account:
   ```
 - **Lesson**: Always guard async operations inside `Stream.asyncMap(...)` (or attach `onError` on stream subscriptions) — `_guard` on `Future` methods does not protect `Stream` pipelines. Also verify Firestore Security Rules allow authenticated reads on `users/{userId}`.
 
+---
+
+### 5.3 BUG-02: Stale Cached Firebase / Google Session Surviving Console Account Deletion
+
+- **Symptom**: After signing in with Google, deleting both the Firestore `users/{uid}` document and the Firebase Auth user directly in the Firebase Console, and force-quitting/restarting the app, the user remained logged in and landed on `HomePage` instead of being logged out.
+- **What Caused the Problem**:
+  1. Firebase Auth persists `currentUser` and its refresh/ID tokens locally on disk. Deleting an account externally in the Firebase Console does **not** push an immediate sign-out event to the device, so on restart `_authDataSource.currentUser` and `authStateChanges` still emitted the stale cached `User` without checking the server.
+  2. In `AuthRepositoryImpl`, both `getCurrentUser()` and `authStateChanges` called `_resolveUser(null, firebaseUser)`, which fell back to `UserModel.fromFirebaseUser(firebaseUser)` even when `getUserProfile(uid)` returned `null`.
+- **Code Changed**:
+  1. `lib/features/auth/data/datasources/firebase_auth_datasource.dart`: Added `Future<User?> reloadCurrentUser()` to force a live server refresh via `await user.reload()` before returning `_firebaseAuth.currentUser`.
+  2. `lib/features/auth/data/repositories/auth_repository_impl.dart`:
+     - Extracted `_reloadOrSignOutIfInvalid(User fallbackUser)` and wired it into **both** `authStateChanges` and `getCurrentUser()`.
+     - When `reloadCurrentUser()` throws `FirebaseAuthException` with `user-not-found`, `user-disabled`, `user-token-expired`, or `invalid-user-token`, it calls `_authDataSource.logOut()` (signing out of both Firebase Auth and Google Sign-In) and returns `null`.
+     - If offline or facing a transient error, it returns `fallbackUser` so users without connectivity are not unexpectedly signed out.
+     - In `getCurrentUser()` (cold-start session check), if `getUserProfile(uid)` returns `null`, it also clears the local session via `_authDataSource.logOut()` and returns `null`.
+- **Lesson**: Never treat locally cached `FirebaseAuth.currentUser` as authoritative across app restarts without server validation (`reload()`), and never fall back to synthetic `UserModel.fromFirebaseUser(...)` on startup when the backing Firestore profile has been deleted.
+
 ## 6. Store Policies, Security & Regulatory Compliance
 
 ### 6.1 Apple App Store Rule 5.1.1 (Account Deletion)
@@ -520,3 +539,81 @@ Any app published on the Apple App Store that supports user account creation **m
 ### 6.2 Apple App Store Rule 4.8 (Social Sign-In Parity)
 
 If an app offers any third-party social sign-in service (such as Google Sign-In) on iOS, Apple mandates that the app **must also offer Sign in with Apple** with equivalent prominence.
+
+---
+
+## 7. In-App Auth Deep Linking (End-to-End Architecture)
+
+Campus Connect handles Firebase **email verification** and **password reset** links directly inside the app rather than leaving users in a mobile browser.
+
+### 7.1 End-to-End Flow
+
+```text
+Email Link Tapped
+  └─ https://campusconnect-1202.firebaseapp.com/__/auth/action?mode=...&oobCode=...
+       │
+       ▼  (Android App Links via AndroidManifest.xml + /.well-known/assetlinks.json)
+App Launches (Cold Start) or Resumes (Warm Start)
+  └─ AuthDeepLinkService (app_links: getInitialLink / uriLinkStream)
+       │  Extracts `mode` + `oobCode` (deduplicated)
+       │
+       ├── mode == "verifyEmail"
+       │     └─ VerifyEmailCodeSubmitted(oobCode)
+       │          └─ applyActionCode(oobCode) -> reload() -> Firestore isEmailVerified: true
+       │               └─ AuthState.emailVerified -> AccountReadyRoute
+       │
+       └── mode == "resetPassword"
+             └─ VerifyPasswordResetCodeSubmitted(oobCode)
+                  └─ verifyPasswordResetCode(oobCode) -> returns email
+                       └─ AuthState.passwordResetCodeVerified(oobCode, email)
+                            └─ SetNewPasswordRoute(oobCode, email)
+                                 └─ confirmPasswordReset(code, newPassword)
+                                      └─ PasswordUpdatedRoute(email)
+```
+
+### 7.2 Stage 1: What the App Sends (`ActionCodeSettings`)
+
+In `FirebaseAuthDataSourceImpl` (`lib/features/auth/data/datasources/firebase_auth_datasource.dart`), both `sendEmailVerification` and `sendPasswordResetEmail` attach `ActionCodeSettings`:
+
+```dart
+ActionCodeSettings(
+  url: 'https://campusconnect-1202.firebaseapp.com',
+  handleCodeInApp: true,
+  androidPackageName: 'com.example.campus_connect',
+  androidInstallApp: true,
+  iOSBundleId: 'com.example.campusConnect',
+)
+```
+
+- `url` is the fallback `continueUrl` (hosted on an authorized Firebase domain).
+- Firebase still builds the email link on `/__/auth/action` containing `mode` (`verifyEmail` or `resetPassword`) and `oobCode` (*Out-Of-Band Code* — a single-use, time-limited, action-scoped cryptographic token).
+- Note: `AuthRepositoryImpl.loginWithEmailAndPassword` also sends a fresh verification email safely if a student logs in with an unverified account (`!firebaseUser.emailVerified`) before routing to `VerifyEmailPage`.
+
+### 7.3 Stage 2: OS Interception, Native Config & Firebase Hosting
+
+1. **Android App Links** (`android/app/src/main/AndroidManifest.xml`):
+   - `<intent-filter android:autoVerify="true">` claims `https://campusconnect-1202.firebaseapp.com` with `pathPrefix="/__/auth/action"`.
+   - A custom fallback scheme (`campusconnect://auth/action`) allows local testing via `adb shell am start`.
+2. **Disabling Flutter's Default Auto-Router Deep Linker**:
+   - `flutter_deeplinking_enabled = false` (`AndroidManifest.xml`) and `FlutterDeepLinkingEnabled = false` (`ios/Runner/Info.plist`) stop Flutter from forwarding raw `/__/auth/action` paths directly to `AppRouter`, letting `app_links` intercept and translate the URI instead.
+3. **Firebase Hosting & `.well-known/assetlinks.json`** (`firebase.json`, `hosting/`):
+   - Hosting `hosting/index.html` prevents Firebase Hosting's `"Site Not Found"` error if a fallback `continueUrl` opens in a browser.
+   - Hosting `hosting/.well-known/assetlinks.json` (served with `Content-Type: application/json`) lets Android verify app ownership (package name + signing SHA-256) so HTTPS links open the app directly instead of Chrome.
+   - **Gotcha fixed in `firebase.json`**: Default `"**/.*"` inside `"ignore"` skips dotfiles/dotfolders including `.well-known/`! Ignoring `**/.DS_Store` instead of `**/.*` ensures `.well-known/assetlinks.json` deploys cleanly.
+   - *(iOS Universal Links via `Associated Domains` require a paid Apple Developer account and are deferred until App Store release alongside Apple Sign-In.)*
+
+### 7.4 Stage 3: Receiving & Dispatching in Flutter (`AuthDeepLinkService` & `main.dart`)
+
+- `lib/core/services/auth_deep_link_service.dart` listens to both **cold starts** (`AppLinks().getInitialLink()`) and **warm starts** (`AppLinks().uriLinkStream`).
+- Extracts `mode` and `oobCode` (falling back to nested `link` / `continueUrl` query parameters if wrapped), deduplicates `_lastHandledCode`, and dispatches `AuthEvent`s to `AuthBloc` (which uses `bloc_concurrency`'s `droppable()` transformer).
+- `lib/main.dart` wires `AuthDeepLinkService` cleanly across `CampusConnect`'s lifecycle and wraps `MaterialApp.router(..., builder: ...)` with a root `BlocListener<AuthBloc, AuthState>` so deep links work from any route (including killed/cold starts).
+- **Cold-start race protection**: `SplashPage` (`lib/features/splash/presentation/pages/splash_page.dart`) guards `_evaluateNavigation` with `ModalRoute.of(context)?.isCurrent ?? false` so its 1.5s timer cannot overwrite a deep-link destination (`SetNewPasswordRoute` / `AccountReadyRoute`).
+
+### 7.5 Stage 4: What Data Is Sent Back & Received in Each Flow
+
+| Flow | Trigger (`mode`) | Round Trip(s) Sent to Backend | Result / Destination |
+| :--- | :--- | :--- | :--- |
+| **Email Verification** | `verifyEmail` | 1. `_firebaseAuth.applyActionCode(oobCode)`<br>2. `_firebaseAuth.currentUser?.reload()`<br>3. Firestore `users/{uid}.update({'isEmailVerified': true})` | `AuthState.emailVerified(user)` → `AccountReadyPage` |
+| **Password Reset** | `resetPassword` | 1. `_firebaseAuth.verifyPasswordResetCode(oobCode)` → returns account `email`<br>2. User submits new password → `_firebaseAuth.confirmPasswordReset(code: oobCode, newPassword)` | 1. `SetNewPasswordPage(oobCode, email)`<br>2. `PasswordUpdatedPage(email)` |
+
+- **Expired / Reused Links**: Firebase error codes `expired-action-code` and `invalid-action-code` map to `ExpiredActionCodeFailure` and `InvalidActionCodeFailure` in `lib/features/auth/domain/failures/auth_failures.dart`.

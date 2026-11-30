@@ -93,6 +93,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       },
       child: _linkSent
           ? MailSentTemplate(
+              isLoading: isLoading,
+              loadingText: 'Sending reset link...',
               graphicCaption: 'YOUR WAY BACK IN',
               eyebrow: 'RESET LINK SENT',
               title: 'Mail on its way.',

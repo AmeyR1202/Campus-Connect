@@ -48,6 +48,16 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
       _cachedEmail = blocEmail;
     }
 
+    // Keep the verification loading state visible until AccountReadyRoute finishes pushing.
+    final isVerifying = context.select<AuthBloc, bool>(
+      (bloc) => bloc.state.maybeWhen(
+        loading: () => true,
+        authenticated: (_) => true,
+        emailVerified: (_) => true,
+        orElse: () => false,
+      ),
+    );
+
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
           ModalRoute.of(context)?.isCurrent ?? false,
@@ -70,6 +80,10 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
         );
       },
       child: MailSentTemplate(
+        isLoading: isVerifying,
+        loadingText: _navigatingToSignUp
+            ? 'Updating account...'
+            : 'Checking verification...',
         graphicCaption: 'ONE LAST CONNECTION',
         eyebrow: 'VERIFY YOUR EMAIL',
         title: 'Check your inbox.',
