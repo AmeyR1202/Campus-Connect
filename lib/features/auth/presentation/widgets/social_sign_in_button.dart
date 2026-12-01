@@ -24,7 +24,7 @@ class SocialSignInButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           backgroundColor: AppColors.pureWhite,
           foregroundColor: AppColors.pureBlack,
-          side: const BorderSide(color: Color(0xFFE5E5E0)),
+          side: const BorderSide(color: AppColors.hairlineBorder),
           minimumSize: const Size(double.infinity, 50),
           padding: const EdgeInsets.symmetric(horizontal: 18),
           shape: RoundedRectangleBorder(

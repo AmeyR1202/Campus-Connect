@@ -200,7 +200,7 @@ class OnboardingTemplate extends StatelessWidget {
     final activeColor = isDark ? AppColors.pureWhite : AppColors.pureBlack;
     final inactiveColor = isDark
         ? AppColors.borderGrey
-        : const Color(0xFFE5E5EA);
+        : AppColors.inactiveDot;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),

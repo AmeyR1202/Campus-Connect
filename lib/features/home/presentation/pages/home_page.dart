@@ -36,7 +36,7 @@ class HomePage extends StatelessWidget {
               fontSize: 18,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.3,
-              color: Color(0xFF151515),
+              color: AppColors.inkBlack,
             ),
           ),
           actions: [
@@ -45,7 +45,7 @@ class HomePage extends StatelessWidget {
               icon: const Icon(
                 Icons.logout_rounded,
                 size: 20,
-                color: Color(0xFF151515),
+                color: AppColors.inkBlack,
               ),
               onPressed: () {
                 context.read<AuthBloc>().add(const LogoutSubmitted());
@@ -64,7 +64,7 @@ class HomePage extends StatelessWidget {
                   Icon(
                     Icons.space_dashboard_outlined,
                     size: 40,
-                    color: Color(0xFF8E8E8A),
+                    color: AppColors.pebbleGrey,
                   ),
                   SizedBox(height: 16),
                   Text(
@@ -73,7 +73,7 @@ class HomePage extends StatelessWidget {
                       fontFamily: 'InstrumentSerif',
                       fontSize: 36,
                       height: 1.05,
-                      color: Color(0xFF151515),
+                      color: AppColors.inkBlack,
                     ),
                   ),
                   SizedBox(height: 8),
@@ -83,7 +83,7 @@ class HomePage extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: 'Inter',
                       fontSize: 14,
-                      color: Color(0xFF666663),
+                      color: AppColors.stoneGrey,
                     ),
                   ),
                 ],

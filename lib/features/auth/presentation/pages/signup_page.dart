@@ -193,7 +193,7 @@ class _SignUpViewState extends State<_SignUpView> {
                         fontFamily: 'Inter',
                         fontSize: 12,
                         fontStyle: FontStyle.italic,
-                        color: Color(0xFF8E8E8A),
+                        color: AppColors.pebbleGrey,
                       ),
                     ),
                   ),
@@ -209,7 +209,7 @@ class _SignUpViewState extends State<_SignUpView> {
                           style: TextStyle(
                             fontFamily: 'Inter',
                             fontSize: 13,
-                            color: Color(0xFF8E8E8A),
+                            color: AppColors.pebbleGrey,
                           ),
                           children: [
                             TextSpan(

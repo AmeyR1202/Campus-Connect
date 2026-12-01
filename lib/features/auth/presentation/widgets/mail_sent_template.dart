@@ -74,7 +74,7 @@ class MailSentTemplate extends StatelessWidget {
                                 fontSize: 10,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: 1.4,
-                                color: Color(0xFF666663),
+                                color: AppColors.stoneGrey,
                               ),
                             ),
                           ),
@@ -92,7 +92,7 @@ class MailSentTemplate extends StatelessWidget {
                           Container(
                             width: double.infinity,
                             decoration: BoxDecoration(
-                              color: const Color(0xFFF3F3F1),
+                              color: AppColors.softSurface,
                               borderRadius: BorderRadius.circular(14),
                             ),
                             padding: const EdgeInsets.symmetric(
@@ -110,7 +110,7 @@ class MailSentTemplate extends StatelessWidget {
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w600,
                                     letterSpacing: 1.4,
-                                    color: Color(0xFF666663),
+                                    color: AppColors.stoneGrey,
                                   ),
                                 ),
                                 Text(
@@ -120,7 +120,7 @@ class MailSentTemplate extends StatelessWidget {
                                     fontSize: 15,
                                     fontWeight: FontWeight.w500,
                                     height: 1.4,
-                                    color: Color(0xFF151515),
+                                    color: AppColors.inkBlack,
                                   ),
                                 ),
                               ],
@@ -137,7 +137,7 @@ class MailSentTemplate extends StatelessWidget {
                                 child: Icon(
                                   Icons.info_outline_rounded,
                                   size: 18,
-                                  color: Color(0xFF666663),
+                                  color: AppColors.stoneGrey,
                                 ),
                               ),
                               SizedBox(width: 10),
@@ -149,7 +149,7 @@ class MailSentTemplate extends StatelessWidget {
                                     fontSize: 13,
                                     fontWeight: FontWeight.w400,
                                     height: 1.45,
-                                    color: Color(0xFF666663),
+                                    color: AppColors.stoneGrey,
                                   ),
                                 ),
                               ),
@@ -193,9 +193,9 @@ class MailSentTemplate extends StatelessWidget {
                                     fontFamily: 'Inter',
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF151515),
+                                    color: AppColors.inkBlack,
                                     decoration: TextDecoration.underline,
-                                    decorationColor: Color(0xFF151515),
+                                    decorationColor: AppColors.inkBlack,
                                   ),
                                 ),
                               ),
@@ -207,9 +207,9 @@ class MailSentTemplate extends StatelessWidget {
                                     fontFamily: 'Inter',
                                     fontSize: 13,
                                     fontWeight: FontWeight.w400,
-                                    color: Color(0xFF666663),
+                                    color: AppColors.stoneGrey,
                                     decoration: TextDecoration.underline,
-                                    decorationColor: Color(0xFF666663),
+                                    decorationColor: AppColors.stoneGrey,
                                   ),
                                 ),
                               ),
@@ -227,7 +227,7 @@ class MailSentTemplate extends StatelessWidget {
           if (isLoading)
             Positioned.fill(
               child: ColoredBox(
-                color: const Color(0xD9FFFFFF),
+                color: AppColors.whiteOverlay,
                 child: Center(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -237,7 +237,7 @@ class MailSentTemplate extends StatelessWidget {
                         height: 28,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.2,
-                          color: Color(0xFF151515),
+                          color: AppColors.inkBlack,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -247,7 +247,7 @@ class MailSentTemplate extends StatelessWidget {
                           fontFamily: 'Inter',
                           fontSize: 13.5,
                           fontWeight: FontWeight.w500,
-                          color: Color(0xFF151515),
+                          color: AppColors.inkBlack,
                         ),
                       ),
                     ],

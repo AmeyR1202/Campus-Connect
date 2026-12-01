@@ -44,11 +44,11 @@ class AuthStatusTemplate extends StatelessWidget {
     final bgColor = isDark ? AppColors.pureBlack : AppColors.pureWhite;
     final secondaryColor = isDark
         ? AppColors.textSecondary
-        : const Color(0xFF666663);
-    final emailColor = isDark ? AppColors.warmIvory : const Color(0xFF151515);
+        : AppColors.stoneGrey;
+    final emailColor = isDark ? AppColors.warmIvory : AppColors.inkBlack;
     final borderColor = isDark
         ? AppColors.borderGrey
-        : const Color(0xFFE5E5E0);
+        : AppColors.hairlineBorder;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: (isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
@@ -166,7 +166,7 @@ class AuthStatusTemplate extends StatelessWidget {
                                 ? FontWeight.w500
                                 : FontWeight.w400,
                             letterSpacing: isDark ? 1.2 : 0.0,
-                            color: const Color(0xFF8E8E8A),
+                            color: AppColors.pebbleGrey,
                           ),
                         ),
                       ),

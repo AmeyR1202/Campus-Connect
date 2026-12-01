@@ -18,10 +18,10 @@ class AuthHeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleColor = isDark ? AppColors.warmIvory : const Color(0xFF151515);
+    final titleColor = isDark ? AppColors.warmIvory : AppColors.inkBlack;
     final secondaryColor = isDark
         ? AppColors.textSecondary
-        : const Color(0xFF666663);
+        : AppColors.stoneGrey;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

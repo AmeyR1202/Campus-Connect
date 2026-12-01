@@ -167,7 +167,7 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
                                 style: TextStyle(
                                   fontFamily: 'Inter',
                                   fontSize: 12,
-                                  color: Color(0xFF8E8E8A),
+                                  color: AppColors.pebbleGrey,
                                 ),
                               ),
                             ],
@@ -205,7 +205,7 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
                                 style: TextStyle(
                                   fontFamily: 'Inter',
                                   fontSize: 12,
-                                  color: Color(0xFF8E8E8A),
+                                  color: AppColors.pebbleGrey,
                                 ),
                               ),
                             ],
@@ -235,7 +235,7 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
                               style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontSize: 13,
-                                color: Color(0xFF8E8E8A),
+                                color: AppColors.pebbleGrey,
                               ),
                               children: [
                                 TextSpan(
@@ -244,9 +244,9 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
                                     fontFamily: 'Inter',
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF151515),
+                                    color: AppColors.inkBlack,
                                     decoration: TextDecoration.underline,
-                                    decorationColor: Color(0xFF151515),
+                                    decorationColor: AppColors.inkBlack,
                                   ),
                                 ),
                               ],

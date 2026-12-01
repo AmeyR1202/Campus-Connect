@@ -38,16 +38,16 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
   Widget build(BuildContext context) {
     final ringColor = widget.isDark
         ? AppColors.borderGrey
-        : const Color(0xFFE5E5E0);
+        : AppColors.hairlineBorder;
     final dotColor = widget.isDark
         ? AppColors.warmIvory
-        : const Color(0xFF151515);
+        : AppColors.inkBlack;
     final badgeBg = widget.isDark
         ? AppColors.warmIvory
-        : const Color(0xFF151515);
+        : AppColors.inkBlack;
     final iconColor = widget.isDark
-        ? const Color(0xFF151515)
-        : Colors.white;
+        ? AppColors.inkBlack
+        : AppColors.pureWhite;
 
     return Stack(
       alignment: Alignment.center,

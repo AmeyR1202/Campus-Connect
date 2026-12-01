@@ -1,3 +1,4 @@
+import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/social_sign_in_button.dart';
@@ -53,7 +54,7 @@ class SocialAuthSection extends StatelessWidget {
         Row(
           children: [
             const Expanded(
-              child: Divider(color: Color(0xFFE5E5E0), thickness: 1),
+              child: Divider(color: AppColors.hairlineBorder, thickness: 1),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -63,12 +64,12 @@ class SocialAuthSection extends StatelessWidget {
                   fontFamily: 'Inter',
                   fontSize: 12,
                   fontWeight: FontWeight.w400,
-                  color: Color(0xFF8E8E8A),
+                  color: AppColors.pebbleGrey,
                 ),
               ),
             ),
             const Expanded(
-              child: Divider(color: Color(0xFFE5E5E0), thickness: 1),
+              child: Divider(color: AppColors.hairlineBorder, thickness: 1),
             ),
           ],
         ),

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
+import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +69,7 @@ class _SplashPageState extends State<SplashPage>
         _evaluateNavigation(state);
       },
       child: Scaffold(
-        backgroundColor: Colors.black,
+        backgroundColor: AppColors.pureBlack,
         body: Center(
           child: Stack(
             alignment: Alignment.center,
@@ -79,7 +80,7 @@ class _SplashPageState extends State<SplashPage>
                   fontSize: 32,
                   fontWeight: FontWeight.w600,
                   letterSpacing: -0.5,
-                  color: Colors.white,
+                  color: AppColors.pureWhite,
                 ),
               ),
               AnimatedBuilder(
@@ -90,7 +91,7 @@ class _SplashPageState extends State<SplashPage>
                       alignment: Alignment.centerRight,
                       child: FractionallySizedBox(
                         widthFactor: _revealAnimation.value,
-                        child: Container(color: Colors.black),
+                        child: Container(color: AppColors.pureBlack),
                       ),
                     ),
                   );

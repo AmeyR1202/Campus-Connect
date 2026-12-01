@@ -65,9 +65,9 @@ class Slide2ScheduleCard extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: const Color(0xFFF7F7F4),
+                color: AppColors.ivorySurface,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFE5E5E0)),
+                border: Border.all(color: AppColors.hairlineBorder),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,10 +111,10 @@ class Slide2ScheduleCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.pureWhite,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFEAEAEA)),
+                      border: Border.all(color: AppColors.cardBorderLight),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.03),
+                          color: AppColors.pureBlack.withValues(alpha: 0.03),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -153,7 +153,7 @@ class Slide2ScheduleCard extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF0F0EE),
+                            color: AppColors.avatarSurface,
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: const Text(
@@ -179,10 +179,10 @@ class Slide2ScheduleCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: AppColors.pureWhite,
                       borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: const Color(0xFFEAEAEA)),
+                      border: Border.all(color: AppColors.cardBorderLight),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.03),
+                          color: AppColors.pureBlack.withValues(alpha: 0.03),
                           blurRadius: 6,
                           offset: const Offset(0, 2),
                         ),
@@ -193,7 +193,7 @@ class Slide2ScheduleCard extends StatelessWidget {
                         Icon(
                           Icons.check_circle_rounded,
                           size: 16,
-                          color: Color(0xFF10B981),
+                          color: AppColors.emeraldGreen,
                         ),
                         SizedBox(width: 8),
                         Expanded(
@@ -258,7 +258,7 @@ class Slide2ScheduleCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: isActive ? AppColors.pureBlack : Colors.transparent,
         borderRadius: BorderRadius.circular(6),
-        border: isActive ? null : Border.all(color: const Color(0xFFD1D1D6)),
+        border: isActive ? null : Border.all(color: AppColors.outlineGrey),
       ),
       child: Text(
         day,
@@ -266,7 +266,7 @@ class Slide2ScheduleCard extends StatelessWidget {
           fontFamily: 'Inter',
           fontSize: 10,
           fontWeight: FontWeight.w600,
-          color: isActive ? AppColors.pureWhite : const Color(0xFF8E8E93),
+          color: isActive ? AppColors.pureWhite : AppColors.neutralGrey,
         ),
       ),
     );
@@ -288,7 +288,7 @@ class Slide3CommunityCard extends StatelessWidget {
             aspectRatio: 346 / 292,
             child: Container(
               decoration: BoxDecoration(
-                color: const Color(0xFF151515),
+                color: AppColors.inkBlack,
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Column(
@@ -308,7 +308,7 @@ class Slide3CommunityCard extends StatelessWidget {
                   Container(
                     height: 52,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    color: const Color(0xFF151515),
+                    color: AppColors.inkBlack,
                     child: Row(
                       children: [
                         // Calendar Icon
@@ -317,13 +317,13 @@ class Slide3CommunityCard extends StatelessWidget {
                           height: 28,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.1),
+                            color: AppColors.pureWhite.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(6),
                           ),
                           child: const Icon(
                             Icons.calendar_today_outlined,
                             size: 14,
-                            color: Color(0xFFF9F9F6),
+                            color: AppColors.offWhite,
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -341,7 +341,7 @@ class Slide3CommunityCard extends StatelessWidget {
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0.4,
-                                  color: Color(0xFFF9F9F6),
+                                  color: AppColors.offWhite,
                                 ),
                               ),
                               SizedBox(height: 2),
@@ -352,7 +352,7 @@ class Slide3CommunityCard extends StatelessWidget {
                                   fontSize: 9,
                                   fontWeight: FontWeight.w500,
                                   letterSpacing: 0.3,
-                                  color: Color(0xFFB8B8B3),
+                                  color: AppColors.silverGrey,
                                 ),
                               ),
                             ],
@@ -363,7 +363,7 @@ class Slide3CommunityCard extends StatelessWidget {
                         const Icon(
                           Icons.arrow_outward_rounded,
                           size: 16,
-                          color: Color(0xFFF9F9F6),
+                          color: AppColors.offWhite,
                         ),
                       ],
                     ),

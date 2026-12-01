@@ -184,7 +184,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                               style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontSize: 13,
-                                color: Color(0xFF8E8E8A),
+                                color: AppColors.pebbleGrey,
                               ),
                               children: [
                                 TextSpan(
@@ -193,9 +193,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                     fontFamily: 'Inter',
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
-                                    color: Color(0xFF151515),
+                                    color: AppColors.inkBlack,
                                     decoration: TextDecoration.underline,
-                                    decorationColor: Color(0xFF151515),
+                                    decorationColor: AppColors.inkBlack,
                                   ),
                                 ),
                               ],
@@ -210,7 +210,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                           style: TextStyle(
                             fontFamily: 'Inter',
                             fontSize: 11.5,
-                            color: Color(0xFF8E8E8A),
+                            color: AppColors.pebbleGrey,
                           ),
                         ),
                       ),

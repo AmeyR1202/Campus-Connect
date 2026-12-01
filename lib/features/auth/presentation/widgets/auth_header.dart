@@ -17,7 +17,7 @@ class AuthHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isDark ? AppColors.warmIvory : const Color(0xFF151515);
+    final textColor = isDark ? AppColors.warmIvory : AppColors.inkBlack;
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

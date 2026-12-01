@@ -2,6 +2,7 @@ import 'package:campus_connect/core/di/injection.dart';
 import 'package:campus_connect/core/routes/app_router.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/services/auth_deep_link_service.dart';
+import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
@@ -64,7 +65,7 @@ class _CampusConnectState extends State<CampusConnect> {
         title: 'Campus Connect',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          scaffoldBackgroundColor: Colors.white,
+          scaffoldBackgroundColor: AppColors.pureWhite,
           useMaterial3: true,
         ),
         routerConfig: _appRouter.config(),

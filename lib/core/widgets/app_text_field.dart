@@ -1,3 +1,4 @@
+import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 /// Centralized, modular input field for Campus Connect.
@@ -58,7 +59,7 @@ class _AppTextFieldState extends State<AppTextField> {
             fontFamily: 'Inter',
             fontSize: 13,
             fontWeight: FontWeight.w600,
-            color: Color(0xFF151515),
+            color: AppColors.inkBlack,
           ),
         ),
         const SizedBox(height: 6),
@@ -76,7 +77,7 @@ class _AppTextFieldState extends State<AppTextField> {
           style: const TextStyle(
             fontFamily: 'Inter',
             fontSize: 16,
-            color: Color(0xFF151515),
+            color: AppColors.inkBlack,
           ),
           decoration: InputDecoration(
             hintText: widget.hintText,
@@ -84,27 +85,27 @@ class _AppTextFieldState extends State<AppTextField> {
             hintStyle: const TextStyle(
               fontFamily: 'Inter',
               fontSize: 16,
-              color: Color(0xFF9E9E9B),
+              color: AppColors.hintGrey,
             ),
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
             enabledBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: Color(0xFFE5E5E0), width: 1.0),
+              borderSide: BorderSide(color: AppColors.hairlineBorder, width: 1.0),
             ),
             focusedBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: Color(0xFF151515), width: 1.5),
+              borderSide: BorderSide(color: AppColors.inkBlack, width: 1.5),
             ),
             errorStyle: const TextStyle(
               fontFamily: 'Inter',
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: Colors.redAccent,
+              color: AppColors.errorRed,
             ),
             errorBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: Colors.redAccent, width: 1.0),
+              borderSide: BorderSide(color: AppColors.errorRed, width: 1.0),
             ),
             focusedErrorBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: Colors.redAccent, width: 1.5),
+              borderSide: BorderSide(color: AppColors.errorRed, width: 1.5),
             ),
             suffixIcon: widget.isPassword
                 ? IconButton(
@@ -124,7 +125,7 @@ class _AppTextFieldState extends State<AppTextField> {
                           ? Icons.visibility_off_outlined
                           : Icons.visibility_outlined,
                       size: 20,
-                      color: const Color(0xFF8E8E8A),
+                      color: AppColors.pebbleGrey,
                     ),
                   )
                 : null,
