@@ -26,7 +26,7 @@ class AppBackButton extends StatelessWidget {
         colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
       ),
       padding: EdgeInsets.zero,
-      constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
+      constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
       alignment: Alignment.centerLeft,
       splashRadius: 20,
     );

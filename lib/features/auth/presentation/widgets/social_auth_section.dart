@@ -1,4 +1,7 @@
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/social_sign_in_button.dart';
@@ -20,6 +23,8 @@ class SocialAuthSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -36,7 +41,7 @@ class SocialAuthSection extends StatelessWidget {
                   const GoogleSignInSubmitted(),
                 ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: tokens.gapSm),
         SocialSignInButton(
           title: 'Sign in with Apple',
           icon: SvgPicture.asset(
@@ -50,26 +55,33 @@ class SocialAuthSection extends StatelessWidget {
                   const AppleSignInSubmitted(),
                 ),
         ),
-        const SizedBox(height: 24),
+        SizedBox(height: tokens.gapMd),
         Row(
           children: [
             const Expanded(
-              child: Divider(color: AppColors.hairlineBorder, thickness: 1),
+              child: Divider(
+                color: AppColors.hairlineBorder,
+                thickness: AppSpacing.borderThin,
+              ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              child: Text(
-                dividerText,
-                style: const TextStyle(
-                  fontFamily: 'Inter',
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                  color: AppColors.pebbleGrey,
+            Flexible(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Text(
+                  dividerText,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.typo.caption.copyWith(
+                    color: AppColors.pebbleGrey,
+                  ),
                 ),
               ),
             ),
             const Expanded(
-              child: Divider(color: AppColors.hairlineBorder, thickness: 1),
+              child: Divider(
+                color: AppColors.hairlineBorder,
+                thickness: AppSpacing.borderThin,
+              ),
             ),
           ],
         ),
@@ -77,4 +89,3 @@ class SocialAuthSection extends StatelessWidget {
     );
   }
 }
-

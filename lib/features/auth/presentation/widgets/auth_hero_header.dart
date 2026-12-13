@@ -1,4 +1,6 @@
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 
 /// Shared editorial eyebrow, serif headline, and subtitle block across Auth screens.
@@ -18,6 +20,8 @@ class AuthHeroHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
     final titleColor = isDark ? AppColors.warmIvory : AppColors.inkBlack;
     final secondaryColor = isDark
         ? AppColors.textSecondary
@@ -29,38 +33,22 @@ class AuthHeroHeader extends StatelessWidget {
       children: [
         Text(
           eyebrow,
-          style: TextStyle(
-            fontFamily: 'Inter',
-            fontSize: 10.5,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 1.4,
-            color: secondaryColor,
-          ),
+          style: typo.overline.copyWith(color: secondaryColor),
         ),
-        const SizedBox(height: 10),
+        SizedBox(height: tokens.gapXs),
         Text(
           title,
-          style: TextStyle(
-            fontFamily: 'InstrumentSerif',
-            fontSize: 48,
-            height: 1.0,
-            letterSpacing: -0.5,
+          style: typo.displayHero.copyWith(
+            fontSize: tokens.heroFontSize,
             color: titleColor,
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: tokens.gapSm),
         Text(
           subtitle,
-          style: TextStyle(
-            fontFamily: 'Inter',
-            fontSize: 14,
-            fontWeight: FontWeight.w400,
-            height: 1.45,
-            color: secondaryColor,
-          ),
+          style: typo.body.copyWith(color: secondaryColor),
         ),
       ],
     );
   }
 }
-

@@ -1,8 +1,10 @@
 import 'package:campus_connect/core/di/injection.dart';
+import 'package:campus_connect/core/responsive/app_responsive_tokens.dart';
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/routes/app_router.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/services/auth_deep_link_service.dart';
-import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_theme.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
@@ -64,38 +66,54 @@ class _CampusConnectState extends State<CampusConnect> {
       child: MaterialApp.router(
         title: 'Campus Connect',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          scaffoldBackgroundColor: AppColors.pureWhite,
-          useMaterial3: true,
-        ),
+        theme: AppTheme.light,
         routerConfig: _appRouter.config(),
         builder: (context, child) {
-          return BlocListener<AuthBloc, AuthState>(
-            listener: (context, state) {
-              state.whenOrNull(
-                emailVerified: (_) {
-                  if (_appRouter.current.name != AccountReadyRoute.name) {
-                    _appRouter.replaceAll([const AccountReadyRoute()]);
-                  }
+          // Use sizeOf + paddingOf instead of MediaQuery.of(context) so
+          // keyboard viewInsets animations never trigger root token rebuilds.
+          final size = MediaQuery.sizeOf(context);
+          final padding = MediaQuery.paddingOf(context);
+          final safeViewport = Size(
+            (size.width - padding.horizontal).clamp(0.0, double.infinity),
+            (size.height - padding.vertical).clamp(0.0, double.infinity),
+          );
+          final tokens = AppResponsiveTokens.resolve(safeViewport);
+
+          return MediaQuery.withClampedTextScaling(
+            minScaleFactor: 0.85,
+            maxScaleFactor: 1.25,
+            child: ResponsiveScope(
+              tokens: tokens,
+              child: BlocListener<AuthBloc, AuthState>(
+                listener: (context, state) {
+                  state.whenOrNull(
+                    emailVerified: (_) {
+                      if (_appRouter.current.name != AccountReadyRoute.name) {
+                        _appRouter.replaceAll([const AccountReadyRoute()]);
+                      }
+                    },
+                    passwordResetCodeVerified: (oobCode, email) {
+                      _appRouter.replaceAll([
+                        const LoginRoute(),
+                        SetNewPasswordRoute(oobCode: oobCode, email: email),
+                      ]);
+                    },
+                    failure: (failure) {
+                      if (!_routesHandlingOwnFailures.contains(
+                        _appRouter.current.name,
+                      )) {
+                        ScaffoldMessenger.maybeOf(context)
+                          ?..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            SnackBar(content: Text(failure.message)),
+                          );
+                      }
+                    },
+                  );
                 },
-                passwordResetCodeVerified: (oobCode, email) {
-                  _appRouter.replaceAll([
-                    const LoginRoute(),
-                    SetNewPasswordRoute(oobCode: oobCode, email: email),
-                  ]);
-                },
-                failure: (failure) {
-                  if (!_routesHandlingOwnFailures.contains(
-                    _appRouter.current.name,
-                  )) {
-                    ScaffoldMessenger.maybeOf(context)
-                      ?..hideCurrentSnackBar()
-                      ..showSnackBar(SnackBar(content: Text(failure.message)));
-                  }
-                },
-              );
-            },
-            child: child ?? const SizedBox.shrink(),
+                child: child ?? const SizedBox.shrink(),
+              ),
+            ),
           );
         },
       ),

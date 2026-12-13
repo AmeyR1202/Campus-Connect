@@ -1,4 +1,7 @@
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 
 class SocialSignInButton extends StatelessWidget {
@@ -15,6 +18,7 @@ class SocialSignInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isDisabled = onPressed == null;
 
     return Opacity(
@@ -24,11 +28,14 @@ class SocialSignInButton extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           backgroundColor: AppColors.pureWhite,
           foregroundColor: AppColors.pureBlack,
-          side: const BorderSide(color: AppColors.hairlineBorder),
-          minimumSize: const Size(double.infinity, 50),
+          side: const BorderSide(
+            color: AppColors.hairlineBorder,
+            width: AppSpacing.borderThin,
+          ),
+          minimumSize: Size(double.infinity, tokens.buttonHeight),
           padding: const EdgeInsets.symmetric(horizontal: 18),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
           ),
         ),
         child: Row(
@@ -41,10 +48,10 @@ class SocialSignInButton extends StatelessWidget {
               child: Center(
                 child: Text(
                   title,
-                  style: const TextStyle(
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.typo.body.copyWith(
                     color: AppColors.pureBlack,
-                    fontFamily: 'Inter',
-                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                   ),
                 ),

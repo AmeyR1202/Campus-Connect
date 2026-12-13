@@ -1,4 +1,7 @@
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 
 enum AppButtonVariant {
@@ -16,7 +19,7 @@ class AppButton extends StatelessWidget {
   final Widget? trailing;
   final Widget? leading;
   final bool isLoading;
-  final double height;
+  final double? height;
   final double borderRadius;
 
   const AppButton({
@@ -27,19 +30,20 @@ class AppButton extends StatelessWidget {
     this.trailing,
     this.leading,
     this.isLoading = false,
-    this.height = 54,
-    this.borderRadius = 12,
+    this.height,
+    this.borderRadius = AppSpacing.radiusMd,
   });
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
     final isLight = variant == AppButtonVariant.light;
     final backgroundColor = isLight ? AppColors.pureWhite : AppColors.pureBlack;
     final foregroundColor = isLight ? AppColors.pureBlack : AppColors.pureWhite;
 
     return SizedBox(
       width: double.infinity,
-      height: height,
+      height: height ?? tokens.buttonHeight,
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
@@ -66,21 +70,21 @@ class AppButton extends StatelessWidget {
                     ? MainAxisAlignment.spaceBetween
                     : MainAxisAlignment.center,
                 children: [
-                  if (leading != null) leading!,
-                  Text(
-                    text,
-                    style: TextStyle(
-                      fontFamily: 'Inter',
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: foregroundColor,
+                  ?leading,
+                  Flexible(
+                    child: Text(
+                      text,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: context.typo.button.copyWith(
+                        color: foregroundColor,
+                      ),
                     ),
                   ),
-                  if (trailing != null) trailing!,
+                  ?trailing,
                 ],
               ),
       ),
     );
   }
 }
-

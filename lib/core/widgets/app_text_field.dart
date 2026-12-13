@@ -1,4 +1,6 @@
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
 
 /// Centralized, modular input field for Campus Connect.
@@ -48,6 +50,8 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final typo = context.typo;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -55,14 +59,9 @@ class _AppTextFieldState extends State<AppTextField> {
         // Label
         Text(
           widget.label,
-          style: const TextStyle(
-            fontFamily: 'Inter',
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: AppColors.inkBlack,
-          ),
+          style: typo.label.copyWith(color: AppColors.inkBlack),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: AppSpacing.microSm),
 
         // Underline Input Field
         TextFormField(
@@ -74,38 +73,40 @@ class _AppTextFieldState extends State<AppTextField> {
           validator: widget.validator,
           onChanged: widget.onChanged,
           onFieldSubmitted: widget.onFieldSubmitted,
-          style: const TextStyle(
-            fontFamily: 'Inter',
-            fontSize: 16,
-            color: AppColors.inkBlack,
-          ),
+          style: typo.input.copyWith(color: AppColors.inkBlack),
           decoration: InputDecoration(
             hintText: widget.hintText,
             errorText: widget.errorText,
-            hintStyle: const TextStyle(
-              fontFamily: 'Inter',
-              fontSize: 16,
-              color: AppColors.hintGrey,
-            ),
+            hintStyle: typo.input.copyWith(color: AppColors.hintGrey),
             isDense: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
             enabledBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: AppColors.hairlineBorder, width: 1.0),
+              borderSide: BorderSide(
+                color: AppColors.hairlineBorder,
+                width: AppSpacing.borderThin,
+              ),
             ),
             focusedBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: AppColors.inkBlack, width: 1.5),
+              borderSide: BorderSide(
+                color: AppColors.inkBlack,
+                width: AppSpacing.borderFocused,
+              ),
             ),
-            errorStyle: const TextStyle(
-              fontFamily: 'Inter',
-              fontSize: 12,
+            errorStyle: typo.caption.copyWith(
               fontWeight: FontWeight.w500,
               color: AppColors.errorRed,
             ),
             errorBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: AppColors.errorRed, width: 1.0),
+              borderSide: BorderSide(
+                color: AppColors.errorRed,
+                width: AppSpacing.borderThin,
+              ),
             ),
             focusedErrorBorder: const UnderlineInputBorder(
-              borderSide: BorderSide(color: AppColors.errorRed, width: 1.5),
+              borderSide: BorderSide(
+                color: AppColors.errorRed,
+                width: AppSpacing.borderFocused,
+              ),
             ),
             suffixIcon: widget.isPassword
                 ? IconButton(
