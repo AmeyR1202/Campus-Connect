@@ -4,6 +4,7 @@ import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:campus_connect/core/theme/app_spacing.dart';
 import 'package:campus_connect/core/theme/app_typography.dart';
+import 'package:campus_connect/core/utils/app_snackbar.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/core/widgets/app_text_field.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
@@ -11,6 +12,7 @@ import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
 import 'package:campus_connect/features/auth/presentation/cubit/set_new_password_form_cubit.dart';
 import 'package:campus_connect/features/auth/presentation/cubit/set_new_password_form_state.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_footer_link.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_icon_badge.dart';
@@ -102,11 +104,7 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
           ModalRoute.of(context)?.isCurrent ?? false,
       listener: (context, state) {
         state.whenOrNull(
-          failure: (failure) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(failure.message)));
-          },
+          failure: (failure) => context.showErrorSnackBar(failure.message),
           passwordResetSuccess: (email) {
             context.router.replaceAll([
               const LoginRoute(),
@@ -220,29 +218,11 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
               ),
               SizedBox(height: tokens.gapMd),
 
-              Center(
-                child: GestureDetector(
-                  onTap: () => context.router.replaceAll([const LoginRoute()]),
-                  child: Text.rich(
-                    TextSpan(
-                      text: 'Not now?  ',
-                      style: typo.bodyMuted.copyWith(
-                        color: AppColors.pebbleGrey,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: 'Back to log in',
-                          style: typo.label.copyWith(
-                            color: AppColors.inkBlack,
-                            decoration: TextDecoration.underline,
-                            decorationColor: AppColors.inkBlack,
-                          ),
-                        ),
-                      ],
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
+              AuthFooterLink(
+                prompt: 'Not now?  ',
+                actionLabel: 'Back to log in',
+                underlineAction: true,
+                onTap: () => context.router.replaceAll([const LoginRoute()]),
               ),
               SizedBox(height: tokens.gapSm),
             ],
@@ -252,4 +232,3 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
     );
   }
 }
-

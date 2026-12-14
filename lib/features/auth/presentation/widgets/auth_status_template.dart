@@ -161,13 +161,14 @@ class AuthStatusTemplate extends StatelessWidget {
               Center(
                 child: Text(
                   footerCaption,
-                  style: (isDark ? typo.overline : typo.headlineItalic).copyWith(
-                    fontSize: isDark ? 10 : 18,
-                    fontWeight: isDark ? FontWeight.w500 : FontWeight.w400,
-                    letterSpacing: isDark ? 1.2 : 0.0,
-                    fontStyle: isDark ? FontStyle.normal : FontStyle.italic,
-                    color: AppColors.pebbleGrey,
-                  ),
+                  style: (isDark ? typo.overline : typo.headlineItalic)
+                      .copyWith(
+                        fontSize: isDark ? 10 : 18,
+                        fontWeight: isDark ? FontWeight.w500 : FontWeight.w400,
+                        letterSpacing: isDark ? 1.2 : 0.0,
+                        fontStyle: isDark ? FontStyle.normal : FontStyle.italic,
+                        color: AppColors.pebbleGrey,
+                      ),
                 ),
               ),
               SizedBox(height: tokens.gapXs),
@@ -178,4 +179,3 @@ class AuthStatusTemplate extends StatelessWidget {
     );
   }
 }
-

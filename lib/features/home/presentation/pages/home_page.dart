@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
@@ -13,6 +15,8 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
     return BlocListener<AuthBloc, AuthState>(
       listenWhen: (previous, current) =>
           ModalRoute.of(context)?.isCurrent ?? false,

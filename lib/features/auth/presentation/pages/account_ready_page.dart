@@ -12,8 +12,8 @@ class AccountReadyPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final user =
-        context.select<AuthBloc, ({String name, String email, bool signedIn})>(
+    final user = context
+        .select<AuthBloc, ({String name, String email, bool signedIn})>(
           (bloc) => bloc.state.maybeWhen(
             authenticated: (u) =>
                 (name: u.username, email: u.email, signedIn: true),

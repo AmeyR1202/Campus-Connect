@@ -75,4 +75,3 @@ class AuthDeepLinkService {
     _linkSubscription?.cancel();
   }
 }
-

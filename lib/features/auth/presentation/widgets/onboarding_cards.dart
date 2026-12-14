@@ -1,50 +1,66 @@
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:flutter/material.dart';
+
+class _OnboardingCardFrame extends StatelessWidget {
+  static const double _cardRadius = 16.0;
+  static const double _cardAspectRatio = 346 / 292; // Native Figma asset ratio
+
+  final String leftCaption;
+  final String rightCaption;
+  final Widget child;
+
+  const _OnboardingCardFrame({
+    required this.leftCaption,
+    required this.rightCaption,
+    required this.child,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final captionStyle = context.typo.overline.copyWith(
+      fontSize: 10,
+      letterSpacing: 1.2,
+      color: AppColors.textMuted,
+    );
+
+    return Column(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(_cardRadius),
+          child: AspectRatio(aspectRatio: _cardAspectRatio, child: child),
+        ),
+        const SizedBox(height: AppSpacing.microMd),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: Text(
+                leftCaption,
+                overflow: TextOverflow.ellipsis,
+                style: captionStyle,
+              ),
+            ),
+            const SizedBox(width: AppSpacing.microMd),
+            Text(rightCaption, style: captionStyle),
+          ],
+        ),
+      ],
+    );
+  }
+}
 
 class Slide1CampusCard extends StatelessWidget {
   const Slide1CampusCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: AspectRatio(
-            aspectRatio: 346 / 292, // Native Figma asset ratio
-            child: Image.asset(
-              'assets/images/campus_image.png',
-              fit: BoxFit.cover,
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'A PLACE TO BELONG',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 10,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
-              ),
-            ),
-            Text(
-              'C / C',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 10,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
-              ),
-            ),
-          ],
-        ),
-      ],
+    return _OnboardingCardFrame(
+      leftCaption: 'A PLACE TO BELONG',
+      rightCaption: 'C / C',
+      child: Image.asset('assets/images/campus_image.png', fit: BoxFit.cover),
     );
   }
 }
@@ -56,219 +72,208 @@ class Slide2ScheduleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: AspectRatio(
-            aspectRatio: 346 / 292,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: AppColors.ivorySurface,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.hairlineBorder),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+    final tokens = context.tokens;
+    final typo = context.typo;
+
+    return _OnboardingCardFrame(
+      leftCaption: 'ONE SCHEDULE FOR EVERYTHING',
+      rightCaption: 'LIVE SYNC',
+      child: Container(
+        padding: EdgeInsets.all(tokens.gapSm),
+        decoration: BoxDecoration(
+          color: AppColors.ivorySurface,
+          borderRadius: BorderRadius.circular(_OnboardingCardFrame._cardRadius),
+          border: Border.all(
+            color: AppColors.hairlineBorder,
+            width: AppSpacing.borderThin,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            // Header: "Your Monday" + Day selector pills
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      'Your Monday',
+                      style: typo.headlineItalic.copyWith(
+                        color: AppColors.pureBlack,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.microMd),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _buildDayPill(context, 'M', isActive: true),
+                    const SizedBox(width: AppSpacing.microXs),
+                    _buildDayPill(context, 'T'),
+                    const SizedBox(width: AppSpacing.microXs),
+                    _buildDayPill(context, 'W'),
+                    const SizedBox(width: AppSpacing.microXs),
+                    _buildDayPill(context, 'T'),
+                    const SizedBox(width: AppSpacing.microXs),
+                    _buildDayPill(context, 'F'),
+                  ],
+                ),
+              ],
+            ),
+
+            // Schedule item 1: Design Thinking
+            _ScheduleTile(
+              horizontalPadding: tokens.gapSm,
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  // Header: "Your Monday" + Day selector pills
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Your Monday',
-                        style: TextStyle(
-                          fontFamily: 'InstrumentSerif',
-                          fontSize: 22,
-                          fontStyle: FontStyle.italic,
-                          color: AppColors.pureBlack,
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          _buildDayPill('M', isActive: true),
-                          const SizedBox(width: 4),
-                          _buildDayPill('T'),
-                          const SizedBox(width: 4),
-                          _buildDayPill('W'),
-                          const SizedBox(width: 4),
-                          _buildDayPill('T'),
-                          const SizedBox(width: 4),
-                          _buildDayPill('F'),
-                        ],
-                      ),
-                    ],
-                  ),
-
-                  // Schedule item 1: Design Thinking
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: AppColors.pureWhite,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.cardBorderLight),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.pureBlack.withValues(alpha: 0.03),
-                          blurRadius: 6,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: const [
-                            Text(
-                              'Design Thinking',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.pureBlack,
-                              ),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              'Hall B402 • Main Building',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 11,
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.textMuted,
-                              ),
-                            ),
-                          ],
+                        Text(
+                          'Design Thinking',
+                          overflow: TextOverflow.ellipsis,
+                          style: typo.label.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.pureBlack,
+                          ),
                         ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 4,
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColors.avatarSurface,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: const Text(
-                            '10:00 - 11:30',
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.pureBlack,
-                            ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Hall B402 • Main Building',
+                          overflow: TextOverflow.ellipsis,
+                          style: typo.caption.copyWith(
+                            fontSize: 11,
+                            color: AppColors.textMuted,
                           ),
                         ),
                       ],
                     ),
                   ),
-
-                  // Schedule item 2: Attendance / Status notice
+                  const SizedBox(width: AppSpacing.microMd),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 10,
+                      horizontal: AppSpacing.microMd,
+                      vertical: AppSpacing.microXs,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.pureWhite,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: AppColors.cardBorderLight),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.pureBlack.withValues(alpha: 0.03),
-                          blurRadius: 6,
-                          offset: const Offset(0, 2),
-                        ),
-                      ],
+                      color: AppColors.avatarSurface,
+                      borderRadius: BorderRadius.circular(AppSpacing.microSm),
                     ),
-                    child: const Row(
-                      children: [
-                        Icon(
-                          Icons.check_circle_rounded,
-                          size: 16,
-                          color: AppColors.emeraldGreen,
-                        ),
-                        SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            'Attendance is high • 10/12 sessions',
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.pureBlack,
-                            ),
-                          ),
-                        ),
-                        Icon(
-                          Icons.arrow_forward_ios,
-                          size: 10,
-                          color: AppColors.textMuted,
-                        ),
-                      ],
+                    child: Text(
+                      '10:00 - 11:30',
+                      style: typo.overline.copyWith(
+                        fontSize: 10,
+                        letterSpacing: 0,
+                        color: AppColors.pureBlack,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'ONE SCHEDULE FOR EVERYTHING',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 10,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
-              ),
-            ),
-            Text(
-              'LIVE SYNC',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 10,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
+
+            // Schedule item 2: Attendance / Status notice
+            _ScheduleTile(
+              horizontalPadding: tokens.gapSm,
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.check_circle_rounded,
+                    size: 16,
+                    color: AppColors.emeraldGreen,
+                  ),
+                  const SizedBox(width: AppSpacing.microMd),
+                  Expanded(
+                    child: Text(
+                      'Attendance is high • 10/12 sessions',
+                      overflow: TextOverflow.ellipsis,
+                      style: typo.caption.copyWith(
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.pureBlack,
+                      ),
+                    ),
+                  ),
+                  const Icon(
+                    Icons.arrow_forward_ios,
+                    size: 10,
+                    color: AppColors.textMuted,
+                  ),
+                ],
               ),
             ),
           ],
         ),
-      ],
+      ),
     );
   }
 
-  static Widget _buildDayPill(String day, {bool isActive = false}) {
+  static Widget _buildDayPill(
+    BuildContext context,
+    String day, {
+    bool isActive = false,
+  }) {
     return Container(
       width: 22,
       height: 24,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: isActive ? AppColors.pureBlack : Colors.transparent,
-        borderRadius: BorderRadius.circular(6),
-        border: isActive ? null : Border.all(color: AppColors.outlineGrey),
+        borderRadius: BorderRadius.circular(AppSpacing.microSm),
+        border: isActive
+            ? null
+            : Border.all(
+                color: AppColors.outlineGrey,
+                width: AppSpacing.borderThin,
+              ),
       ),
       child: Text(
         day,
-        style: TextStyle(
-          fontFamily: 'Inter',
+        style: context.typo.overline.copyWith(
           fontSize: 10,
-          fontWeight: FontWeight.w600,
+          letterSpacing: 0,
           color: isActive ? AppColors.pureWhite : AppColors.neutralGrey,
         ),
       ),
+    );
+  }
+}
+
+class _ScheduleTile extends StatelessWidget {
+  final double horizontalPadding;
+  final Widget child;
+
+  const _ScheduleTile({required this.horizontalPadding, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontalPadding,
+        vertical: AppSpacing.microMd,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.pureWhite,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
+        border: Border.all(
+          color: AppColors.cardBorderLight,
+          width: AppSpacing.borderThin,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.pureBlack.withValues(alpha: 0.03),
+            blurRadius: 6,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: child,
     );
   }
 }
@@ -280,126 +285,102 @@ class Slide3CommunityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: AspectRatio(
-            aspectRatio: 346 / 292,
-            child: Container(
-              decoration: BoxDecoration(
-                color: AppColors.inkBlack,
-                borderRadius: BorderRadius.circular(16),
+    final tokens = context.tokens;
+    final typo = context.typo;
+
+    return _OnboardingCardFrame(
+      leftCaption: 'A SPACE FOR EVERYONE',
+      rightCaption: '120+ COMMUNITIES',
+      child: Container(
+        decoration: BoxDecoration(
+          color: AppColors.inkBlack,
+          borderRadius: BorderRadius.circular(_OnboardingCardFrame._cardRadius),
+        ),
+        child: Column(
+          children: [
+            // Upper photo: Student group photography from Figma
+            Expanded(
+              child: SizedBox(
+                width: double.infinity,
+                child: Image.asset(
+                  'assets/images/students_image.png',
+                  fit: BoxFit.cover,
+                ),
               ),
-              child: Column(
-                children: [
-                  // Upper photo: Student group photography from Figma
-                  Expanded(
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Image.asset(
-                        'assets/images/students_image.png',
-                        fit: BoxFit.cover,
+            ),
+
+            // Lower banner: Attached event pill (#151515) matching Figma SVG
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Container(
+                padding: EdgeInsets.symmetric(
+                  horizontal: tokens.gapSm,
+                  vertical: AppSpacing.microMd,
+                ),
+                color: AppColors.inkBlack,
+                child: Row(
+                  children: [
+                    // Calendar Icon
+                    Container(
+                      width: 28,
+                      height: 28,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: AppColors.pureWhite.withValues(alpha: 0.1),
+                        borderRadius: BorderRadius.circular(AppSpacing.microSm),
+                      ),
+                      child: const Icon(
+                        Icons.calendar_today_outlined,
+                        size: 14,
+                        color: AppColors.offWhite,
                       ),
                     ),
-                  ),
+                    SizedBox(width: tokens.gapSm),
 
-                  // Lower banner: Attached event pill (#151515) matching Figma SVG
-                  Container(
-                    height: 52,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    color: AppColors.inkBlack,
-                    child: Row(
-                      children: [
-                        // Calendar Icon
-                        Container(
-                          width: 28,
-                          height: 28,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: AppColors.pureWhite.withValues(alpha: 0.1),
-                            borderRadius: BorderRadius.circular(6),
+                    // Event title & schedule
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            'CATCH ME ON THE GRASS',
+                            overflow: TextOverflow.ellipsis,
+                            style: typo.overline.copyWith(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 0.4,
+                              color: AppColors.offWhite,
+                            ),
                           ),
-                          child: const Icon(
-                            Icons.calendar_today_outlined,
-                            size: 14,
-                            color: AppColors.offWhite,
+                          const SizedBox(height: 2),
+                          Text(
+                            'FRI • 23 OCT • 5:00 PM',
+                            overflow: TextOverflow.ellipsis,
+                            style: typo.caption.copyWith(
+                              fontSize: 9,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: 0.3,
+                              color: AppColors.silverGrey,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 12),
-
-                        // Event title & schedule
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
-                              Text(
-                                'CATCH ME ON THE GRASS',
-                                style: TextStyle(
-                                  fontFamily: 'Inter',
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w700,
-                                  letterSpacing: 0.4,
-                                  color: AppColors.offWhite,
-                                ),
-                              ),
-                              SizedBox(height: 2),
-                              Text(
-                                'FRI • 23 OCT • 5:00 PM',
-                                style: TextStyle(
-                                  fontFamily: 'Inter',
-                                  fontSize: 9,
-                                  fontWeight: FontWeight.w500,
-                                  letterSpacing: 0.3,
-                                  color: AppColors.silverGrey,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        // Action arrow
-                        const Icon(
-                          Icons.arrow_outward_rounded,
-                          size: 16,
-                          color: AppColors.offWhite,
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'A SPACE FOR EVERYONE',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 10,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
-              ),
-            ),
-            Text(
-              '120+ COMMUNITIES',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 10,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
+
+                    // Action arrow
+                    const Icon(
+                      Icons.arrow_outward_rounded,
+                      size: AppSpacing.iconSm,
+                      color: AppColors.offWhite,
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
         ),
-      ],
+      ),
     );
   }
 }

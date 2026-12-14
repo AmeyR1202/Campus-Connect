@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
+import 'package:campus_connect/core/utils/app_snackbar.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
@@ -65,9 +66,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
         state.whenOrNull(
           failure: (failure) {
             _navigatingToSignUp = false;
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(failure.message)));
+            context.showErrorSnackBar(failure.message);
           },
           unauthenticated: () {
             context.router.replaceAll([
@@ -92,14 +91,8 @@ class _VerifyEmailPageState extends State<VerifyEmailPage>
         email: _cachedEmail,
         leftActionLabel: 'Resend email',
         onLeftActionTap: () {
-          context.read<AuthBloc>().add(
-            const SendEmailVerificationSubmitted(),
-          );
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(
-              const SnackBar(content: Text('Verification email resent!')),
-            );
+          context.read<AuthBloc>().add(const SendEmailVerificationSubmitted());
+          context.showSuccessSnackBar('Verification email resent!');
         },
         rightActionLabel: 'Change email',
         onRightActionTap: () {

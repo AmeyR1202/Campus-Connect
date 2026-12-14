@@ -4,11 +4,13 @@ import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:campus_connect/core/theme/app_spacing.dart';
 import 'package:campus_connect/core/theme/app_typography.dart';
+import 'package:campus_connect/core/utils/app_snackbar.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/core/widgets/app_text_field.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_footer_link.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_icon_badge.dart';
@@ -81,9 +83,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         state.whenOrNull(
           failure: (failure) {
             _submitted = false;
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(failure.message)));
+            context.showErrorSnackBar(failure.message);
           },
           unauthenticated: () {
             if (_submitted) {
@@ -110,11 +110,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 context.read<AuthBloc>().add(
                   SendPasswordResetSubmitted(email: _email.value.trim()),
                 );
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(
-                    const SnackBar(content: Text('Reset link resent!')),
-                  );
+                context.showSuccessSnackBar('Reset link resent!');
               },
               rightActionLabel: 'Back to log in',
               onRightActionTap: () => context.router.maybePop(),
@@ -172,29 +168,11 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     SizedBox(height: tokens.gapMd),
 
                     // 6. Footer Links
-                    Center(
-                      child: GestureDetector(
-                        onTap: () => context.router.maybePop(),
-                        child: Text.rich(
-                          TextSpan(
-                            text: 'Remembered it?  ',
-                            style: typo.bodyMuted.copyWith(
-                              color: AppColors.pebbleGrey,
-                            ),
-                            children: [
-                              TextSpan(
-                                text: 'Back to log in',
-                                style: typo.label.copyWith(
-                                  color: AppColors.inkBlack,
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: AppColors.inkBlack,
-                                ),
-                              ),
-                            ],
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
+                    AuthFooterLink(
+                      prompt: 'Remembered it?  ',
+                      actionLabel: 'Back to log in',
+                      underlineAction: true,
+                      onTap: () => context.router.maybePop(),
                     ),
                     SizedBox(height: tokens.gapSm),
                     Center(

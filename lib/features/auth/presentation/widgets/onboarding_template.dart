@@ -5,6 +5,7 @@ import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:campus_connect/core/theme/app_spacing.dart';
 import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_footer_link.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_scroll_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -69,12 +70,7 @@ class OnboardingTemplate extends StatelessWidget {
                 children: [
                   Text(
                     'Campus Connect',
-                    style: typo.button.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.3,
-                      color: textColor,
-                    ),
+                    style: typo.brandTitle.copyWith(color: textColor),
                   ),
                   TextButton(
                     onPressed:
@@ -156,30 +152,20 @@ class OnboardingTemplate extends StatelessWidget {
               SizedBox(height: tokens.gapMd),
 
               // 6. Login Link Footer
-              Center(
-                child: GestureDetector(
-                  onTap:
-                      onLoginPressed ??
-                      () => context.router.push(const LoginRoute()),
-                  child: Text.rich(
-                    TextSpan(
-                      text: 'Already a part of it? ',
-                      style: typo.bodyMuted.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                      children: [
-                        TextSpan(
-                          text: 'Log in',
-                          style: typo.bodyMuted.copyWith(
-                            color: textColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
+              AuthFooterLink(
+                prompt: 'Already a part of it? ',
+                actionLabel: 'Log in',
+                isDark: isDark,
+                promptStyle: typo.bodyMuted.copyWith(
+                  color: AppColors.textSecondary,
                 ),
+                actionStyle: typo.bodyMuted.copyWith(
+                  color: textColor,
+                  fontWeight: FontWeight.w600,
+                ),
+                onTap:
+                    onLoginPressed ??
+                    () => context.router.push(const LoginRoute()),
               ),
               SizedBox(height: tokens.gapSm),
             ],
@@ -192,9 +178,7 @@ class OnboardingTemplate extends StatelessWidget {
   Widget _buildDash({required int stepIndex}) {
     final isActive = currentStep == stepIndex;
     final activeColor = isDark ? AppColors.pureWhite : AppColors.pureBlack;
-    final inactiveColor = isDark
-        ? AppColors.borderGrey
-        : AppColors.inactiveDot;
+    final inactiveColor = isDark ? AppColors.borderGrey : AppColors.inactiveDot;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 250),

@@ -9,6 +9,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
   final TextStyle headlineItalic;
 
   // Supporting text
+  final TextStyle brandTitle;
   final TextStyle overline;
 
   // Body
@@ -25,6 +26,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
   const AppTypography({
     required this.displayHero,
     required this.headlineItalic,
+    required this.brandTitle,
     required this.overline,
     required this.body,
     required this.bodyMedium,
@@ -48,6 +50,13 @@ class AppTypography extends ThemeExtension<AppTypography> {
       fontFamily: 'InstrumentSerif',
       fontSize: 22,
       fontStyle: FontStyle.italic,
+    ),
+
+    brandTitle: TextStyle(
+      fontFamily: 'Inter',
+      fontSize: 18,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.3,
     ),
 
     overline: TextStyle(
@@ -90,6 +99,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
   AppTypography copyWith({
     TextStyle? displayHero,
     TextStyle? headlineItalic,
+    TextStyle? brandTitle,
     TextStyle? overline,
     TextStyle? body,
     TextStyle? bodyMedium,
@@ -102,6 +112,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     return AppTypography(
       displayHero: displayHero ?? this.displayHero,
       headlineItalic: headlineItalic ?? this.headlineItalic,
+      brandTitle: brandTitle ?? this.brandTitle,
       overline: overline ?? this.overline,
       body: body ?? this.body,
       bodyMedium: bodyMedium ?? this.bodyMedium,
@@ -121,6 +132,7 @@ class AppTypography extends ThemeExtension<AppTypography> {
     return AppTypography(
       displayHero: TextStyle.lerp(displayHero, other.displayHero, t)!,
       headlineItalic: TextStyle.lerp(headlineItalic, other.headlineItalic, t)!,
+      brandTitle: TextStyle.lerp(brandTitle, other.brandTitle, t)!,
       overline: TextStyle.lerp(overline, other.overline, t)!,
       body: TextStyle.lerp(body, other.body, t)!,
       bodyMedium: TextStyle.lerp(bodyMedium, other.bodyMedium, t)!,

@@ -3,6 +3,7 @@ import 'package:campus_connect/core/theme/app_colors.dart';
 import 'package:campus_connect/core/theme/app_spacing.dart';
 import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/core/utils/app_launcher.dart';
+import 'package:campus_connect/core/utils/app_snackbar.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
@@ -155,15 +156,9 @@ class MailSentTemplate extends StatelessWidget {
                     onPressed: () async {
                       final launched = await AppLauncher.openMailApp();
                       if (!launched && context.mounted) {
-                        ScaffoldMessenger.of(context)
-                          ..hideCurrentSnackBar()
-                          ..showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'No mail app found on this device.',
-                              ),
-                            ),
-                          );
+                        context.showAppSnackBar(
+                          'No mail app found on this device.',
+                        );
                       }
                     },
                   ),

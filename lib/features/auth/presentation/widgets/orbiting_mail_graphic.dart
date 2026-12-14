@@ -47,15 +47,9 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
     final ringColor = widget.isDark
         ? AppColors.borderGrey
         : AppColors.hairlineBorder;
-    final dotColor = widget.isDark
-        ? AppColors.warmIvory
-        : AppColors.inkBlack;
-    final badgeBg = widget.isDark
-        ? AppColors.warmIvory
-        : AppColors.inkBlack;
-    final iconColor = widget.isDark
-        ? AppColors.inkBlack
-        : AppColors.pureWhite;
+    final dotColor = widget.isDark ? AppColors.warmIvory : AppColors.inkBlack;
+    final badgeBg = widget.isDark ? AppColors.warmIvory : AppColors.inkBlack;
+    final iconColor = widget.isDark ? AppColors.inkBlack : AppColors.pureWhite;
 
     return Stack(
       alignment: Alignment.center,
@@ -106,10 +100,7 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
           height: middleSize,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(
-              color: ringColor,
-              width: AppSpacing.borderThin,
-            ),
+            border: Border.all(color: ringColor, width: AppSpacing.borderThin),
           ),
         ),
 
@@ -117,15 +108,8 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
         Container(
           width: centerSize,
           height: centerSize,
-          decoration: BoxDecoration(
-            color: badgeBg,
-            shape: BoxShape.circle,
-          ),
-          child: Icon(
-            widget.icon,
-            color: iconColor,
-            size: iconSize,
-          ),
+          decoration: BoxDecoration(color: badgeBg, shape: BoxShape.circle),
+          child: Icon(widget.icon, color: iconColor, size: iconSize),
         ),
       ],
     );

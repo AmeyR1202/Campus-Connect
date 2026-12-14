@@ -11,4 +11,3 @@ class VerifyPasswordResetCodeUsecase {
     return _repository.verifyPasswordResetCode(oobCode: oobCode);
   }
 }
-

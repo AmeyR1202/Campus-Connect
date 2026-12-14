@@ -37,9 +37,8 @@ class SocialAuthSection extends StatelessWidget {
           ),
           onPressed: isLoading
               ? null
-              : () => context.read<AuthBloc>().add(
-                  const GoogleSignInSubmitted(),
-                ),
+              : () =>
+                    context.read<AuthBloc>().add(const GoogleSignInSubmitted()),
         ),
         SizedBox(height: tokens.gapSm),
         SocialSignInButton(
@@ -51,9 +50,8 @@ class SocialAuthSection extends StatelessWidget {
           ),
           onPressed: isLoading
               ? null
-              : () => context.read<AuthBloc>().add(
-                  const AppleSignInSubmitted(),
-                ),
+              : () =>
+                    context.read<AuthBloc>().add(const AppleSignInSubmitted()),
         ),
         SizedBox(height: tokens.gapMd),
         Row(

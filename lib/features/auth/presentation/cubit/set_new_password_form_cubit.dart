@@ -63,4 +63,3 @@ class SetNewPasswordFormCubit extends Cubit<SetNewPasswordFormState> {
     return Formz.validate([password, confirmPassword]);
   }
 }
-

@@ -31,10 +31,7 @@ class AuthHeroHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          eyebrow,
-          style: typo.overline.copyWith(color: secondaryColor),
-        ),
+        Text(eyebrow, style: typo.overline.copyWith(color: secondaryColor)),
         SizedBox(height: tokens.gapXs),
         Text(
           title,
@@ -44,10 +41,7 @@ class AuthHeroHeader extends StatelessWidget {
           ),
         ),
         SizedBox(height: tokens.gapSm),
-        Text(
-          subtitle,
-          style: typo.body.copyWith(color: secondaryColor),
-        ),
+        Text(subtitle, style: typo.body.copyWith(color: secondaryColor)),
       ],
     );
   }

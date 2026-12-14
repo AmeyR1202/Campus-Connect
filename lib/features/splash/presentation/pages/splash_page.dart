@@ -1,6 +1,8 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
 import 'package:flutter/material.dart';
@@ -64,40 +66,53 @@ class _SplashPageState extends State<SplashPage>
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
+
     return BlocListener<AuthBloc, AuthState>(
       listener: (context, state) {
         _evaluateNavigation(state);
       },
       child: Scaffold(
         backgroundColor: AppColors.pureBlack,
-        body: Center(
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Text(
-                'Campus Connect',
-                style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                  fontSize: 32,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: -0.5,
-                  color: AppColors.pureWhite,
-                ),
+        body: SafeArea(
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: tokens.horizontalPadding,
               ),
-              AnimatedBuilder(
-                animation: _revealAnimation,
-                builder: (context, child) {
-                  return Positioned.fill(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: FractionallySizedBox(
-                        widthFactor: _revealAnimation.value,
-                        child: Container(color: AppColors.pureBlack),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Text(
+                      'Campus Connect',
+                      style: typo.brandTitle.copyWith(
+                        fontSize: tokens.isWideLayout ? 36 : 32,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.5,
+                        color: AppColors.pureWhite,
                       ),
                     ),
-                  );
-                },
+                    AnimatedBuilder(
+                      animation: _revealAnimation,
+                      builder: (context, child) {
+                        return Positioned.fill(
+                          child: Align(
+                            alignment: Alignment.centerRight,
+                            child: FractionallySizedBox(
+                              widthFactor: _revealAnimation.value,
+                              child: Container(color: AppColors.pureBlack),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
-            ],
+            ),
           ),
         ),
       ),

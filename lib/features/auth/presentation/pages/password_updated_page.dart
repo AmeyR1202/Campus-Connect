@@ -28,4 +28,3 @@ class PasswordUpdatedPage extends StatelessWidget {
     );
   }
 }
-

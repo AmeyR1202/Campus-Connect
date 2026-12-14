@@ -18,4 +18,3 @@ abstract class SetNewPasswordFormState
   @override
   List<FormzInput<dynamic, dynamic>> get inputs => [password, confirmPassword];
 }
-

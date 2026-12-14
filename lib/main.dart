@@ -5,6 +5,7 @@ import 'package:campus_connect/core/routes/app_router.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/services/auth_deep_link_service.dart';
 import 'package:campus_connect/core/theme/app_theme.dart';
+import 'package:campus_connect/core/utils/app_snackbar.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
@@ -102,11 +103,7 @@ class _CampusConnectState extends State<CampusConnect> {
                       if (!_routesHandlingOwnFailures.contains(
                         _appRouter.current.name,
                       )) {
-                        ScaffoldMessenger.maybeOf(context)
-                          ?..hideCurrentSnackBar()
-                          ..showSnackBar(
-                            SnackBar(content: Text(failure.message)),
-                          );
+                        context.showErrorSnackBar(failure.message);
                       }
                     },
                   );

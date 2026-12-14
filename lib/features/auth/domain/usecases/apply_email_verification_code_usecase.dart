@@ -12,4 +12,3 @@ class ApplyEmailVerificationCodeUsecase {
     return _repository.applyEmailVerificationCode(oobCode: oobCode);
   }
 }
-

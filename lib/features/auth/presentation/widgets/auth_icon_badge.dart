@@ -24,4 +24,3 @@ class AuthIconBadge extends StatelessWidget {
     );
   }
 }
-

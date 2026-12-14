@@ -167,10 +167,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     final result = await _sendEmailVerificationUsecase();
-    result.fold(
-      (failure) => emit(AuthState.failure(failure)),
-      (_) {},
-    );
+    result.fold((failure) => emit(AuthState.failure(failure)), (_) {});
   }
 
   Future<void> _onCheckEmailVerifiedSubmitted(
