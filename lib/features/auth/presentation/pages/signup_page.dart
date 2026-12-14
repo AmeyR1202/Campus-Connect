@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/core/widgets/app_text_field.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
@@ -10,6 +13,7 @@ import 'package:campus_connect/features/auth/presentation/cubit/sign_up_form_cub
 import 'package:campus_connect/features/auth/presentation/cubit/sign_up_form_state.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_scroll_shell.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/social_auth_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -85,6 +89,8 @@ class _SignUpViewState extends State<_SignUpView> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
     final isLoading = context.select<AuthBloc, bool>(
       (bloc) => bloc.state.maybeWhen(loading: () => true, orElse: () => false),
     );
@@ -107,129 +113,126 @@ class _SignUpViewState extends State<_SignUpView> {
       },
       child: Scaffold(
         backgroundColor: AppColors.pureWhite,
-        body: SafeArea(
-          child: SingleChildScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const AuthHeader(),
-                  const SizedBox(height: 32),
+        body: AuthScrollShell(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+                          const AuthHeader(),
+                          SizedBox(height: tokens.gapMd),
 
-                  const AuthHeroHeader(
-                    eyebrow: 'YOUR CAMPUS STARTS HERE',
-                    title: 'Make yourself\nat home.',
-                    subtitle: 'Create your account. Find your community.',
-                  ),
-                  const SizedBox(height: 24),
-
-                  SocialAuthSection(
-                    dividerText: 'or sign up with email',
-                    isLoading: isLoading,
-                  ),
-                  const SizedBox(height: 24),
-
-                  BlocBuilder<SignUpFormCubit, SignUpFormState>(
-                    builder: (context, formState) {
-                      return Column(
-                        children: [
-                          AppTextField(
-                            label: 'Your name',
-                            hintText: 'e.g. Alex',
-                            focusNode: _nameFocusNode,
-                            textInputAction: TextInputAction.next,
-                            errorText: formState.name.errorMessage,
-                            onChanged: context
-                                .read<SignUpFormCubit>()
-                                .nameChanged,
+                          const AuthHeroHeader(
+                            eyebrow: 'YOUR CAMPUS STARTS HERE',
+                            title: 'Make yourself\nat home.',
+                            subtitle:
+                                'Create your account. Find your community.',
                           ),
-                          const SizedBox(height: 20),
-                          AppTextField(
-                            label: 'Email address',
-                            hintText: 'you@example.com',
-                            focusNode: _emailFocusNode,
-                            keyboardType: TextInputType.emailAddress,
-                            textInputAction: TextInputAction.next,
-                            errorText: formState.email.errorMessage,
-                            onChanged: context
-                                .read<SignUpFormCubit>()
-                                .emailChanged,
-                          ),
-                          const SizedBox(height: 20),
-                          AppTextField(
-                            label: 'Password',
-                            hintText: '•••••••••',
-                            focusNode: _passwordFocusNode,
-                            isPassword: true,
-                            textInputAction: TextInputAction.done,
-                            errorText: formState.password.errorMessage,
-                            onChanged: context
-                                .read<SignUpFormCubit>()
-                                .passwordChanged,
-                            onFieldSubmitted: (_) => _handleSignUp(),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 24),
+                          SizedBox(height: tokens.gapMd),
 
-                  AppButton(
-                    text: 'Sign up',
-                    variant: AppButtonVariant.dark,
-                    isLoading: isLoading,
-                    trailing: const Icon(Icons.arrow_forward, size: 18),
-                    onPressed: _handleSignUp,
-                  ),
-                  const SizedBox(height: 16),
-
-                  const Center(
-                    child: Text(
-                      'By continuing, you agree to our\nTerms of Use and Privacy Policy.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 12,
-                        fontStyle: FontStyle.italic,
-                        color: AppColors.pebbleGrey,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  Center(
-                    child: GestureDetector(
-                      onTap: () {
-                        context.router.replace(const LoginRoute());
-                      },
-                      child: RichText(
-                        text: const TextSpan(
-                          text: 'Already have an account? ',
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 13,
-                            color: AppColors.pebbleGrey,
+                          SocialAuthSection(
+                            dividerText: 'or sign up with email',
+                            isLoading: isLoading,
                           ),
-                          children: [
-                            TextSpan(
-                              text: 'Log in',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.pureBlack,
+                          SizedBox(height: tokens.gapMd),
+
+                          BlocBuilder<SignUpFormCubit, SignUpFormState>(
+                            builder: (context, formState) {
+                              return Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppTextField(
+                                    label: 'Your name',
+                                    hintText: 'e.g. Alex',
+                                    focusNode: _nameFocusNode,
+                                    textInputAction: TextInputAction.next,
+                                    errorText: formState.name.errorMessage,
+                                    onChanged: context
+                                        .read<SignUpFormCubit>()
+                                        .nameChanged,
+                                  ),
+                                  SizedBox(height: tokens.gapMd),
+                                  AppTextField(
+                                    label: 'Email address',
+                                    hintText: 'you@example.com',
+                                    focusNode: _emailFocusNode,
+                                    keyboardType: TextInputType.emailAddress,
+                                    textInputAction: TextInputAction.next,
+                                    errorText: formState.email.errorMessage,
+                                    onChanged: context
+                                        .read<SignUpFormCubit>()
+                                        .emailChanged,
+                                  ),
+                                  SizedBox(height: tokens.gapMd),
+                                  AppTextField(
+                                    label: 'Password',
+                                    hintText: '•••••••••',
+                                    focusNode: _passwordFocusNode,
+                                    isPassword: true,
+                                    textInputAction: TextInputAction.done,
+                                    errorText: formState.password.errorMessage,
+                                    onChanged: context
+                                        .read<SignUpFormCubit>()
+                                        .passwordChanged,
+                                    onFieldSubmitted: (_) => _handleSignUp(),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+
+                          const Spacer(),
+                          SizedBox(height: tokens.gapMd),
+
+                          AppButton(
+                            text: 'Sign up',
+                            variant: AppButtonVariant.dark,
+                            isLoading: isLoading,
+                            trailing: const Icon(
+                              Icons.arrow_forward,
+                              size: AppSpacing.iconSm,
+                            ),
+                            onPressed: _handleSignUp,
+                          ),
+                          SizedBox(height: tokens.gapMd),
+
+                          Center(
+                            child: Text(
+                              'By continuing, you agree to our\nTerms of Use and Privacy Policy.',
+                              textAlign: TextAlign.center,
+                              style: typo.caption.copyWith(
+                                height: 1.4,
+                                fontStyle: FontStyle.italic,
+                                color: AppColors.pebbleGrey,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                ],
-              ),
-            ),
+                          ),
+                          SizedBox(height: tokens.gapSm),
+                          Center(
+                            child: GestureDetector(
+                              onTap: () {
+                                context.router.replace(const LoginRoute());
+                              },
+                              child: Text.rich(
+                                TextSpan(
+                                  text: 'Already have an account? ',
+                                  style: typo.bodyMuted.copyWith(
+                                    color: AppColors.pebbleGrey,
+                                  ),
+                                  children: [
+                                    TextSpan(
+                                      text: 'Log in',
+                                      style: typo.body.copyWith(
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.pureBlack,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ),
+              SizedBox(height: tokens.gapXs),
+            ],
           ),
         ),
       ),

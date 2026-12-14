@@ -1,7 +1,11 @@
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_scroll_shell.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/orbiting_mail_graphic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -41,6 +45,8 @@ class AuthStatusTemplate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
     final bgColor = isDark ? AppColors.pureBlack : AppColors.pureWhite;
     final secondaryColor = isDark
         ? AppColors.textSecondary
@@ -55,126 +61,116 @@ class AuthStatusTemplate extends StatelessWidget {
           .copyWith(statusBarColor: Colors.transparent),
       child: Scaffold(
         backgroundColor: bgColor,
-        body: SafeArea(
-          child: CustomScrollView(
-            slivers: [
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AuthHeader(
-                        showBackButton: showBackButton,
-                        isDark: isDark,
-                        onBackPressed: onBackPressed,
-                      ),
-                      const SizedBox(height: 28),
+        body: AuthScrollShell(
+          dismissKeyboardOnDrag: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AuthHeader(
+                showBackButton: showBackButton,
+                isDark: isDark,
+                onBackPressed: onBackPressed,
+              ),
+              SizedBox(height: tokens.gapMd),
 
-                      // Orbiting Checkmark Badge
-                      Center(
-                        child: OrbitingMailGraphic(
-                          icon: Icons.check_rounded,
-                          isDark: isDark,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      Center(
-                        child: Text(
-                          graphicCaption,
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 10,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: 1.4,
-                            color: secondaryColor,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-
-                      // Hero Headline Block
-                      AuthHeroHeader(
-                        eyebrow: eyebrow,
-                        title: title,
-                        subtitle: subtitle,
-                        isDark: isDark,
-                      ),
-                      const SizedBox(height: 24),
-
-                      // Email Hairline Row
-                      if (email.isNotEmpty) ...[
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 14),
-                          decoration: BoxDecoration(
-                            border: Border(
-                              top: BorderSide(color: borderColor, width: 1),
-                              bottom: BorderSide(color: borderColor, width: 1),
-                            ),
-                          ),
-                          child: Row(
-                            children: [
-                              Icon(
-                                emailLeadingIcon,
-                                size: 18,
-                                color: secondaryColor,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  email,
-                                  style: TextStyle(
-                                    fontFamily: 'Inter',
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: emailColor,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-
-                      const Spacer(),
-                      const SizedBox(height: 28),
-
-                      // Primary Action
-                      AppButton(
-                        text: buttonText,
-                        variant: isDark
-                            ? AppButtonVariant.light
-                            : AppButtonVariant.dark,
-                        trailing: const Icon(Icons.arrow_forward, size: 18),
-                        onPressed: onButtonPressed,
-                      ),
-                      const SizedBox(height: 18),
-
-                      // Subtle Footer Caption
-                      Center(
-                        child: Text(
-                          footerCaption,
-                          style: TextStyle(
-                            fontFamily: isDark ? 'Inter' : 'InstrumentSerif',
-                            fontSize: isDark ? 10 : 18,
-                            fontWeight: isDark
-                                ? FontWeight.w500
-                                : FontWeight.w400,
-                            letterSpacing: isDark ? 1.2 : 0.0,
-                            color: AppColors.pebbleGrey,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 12),
-                    ],
+              // Orbiting Checkmark Badge
+              Center(
+                child: OrbitingMailGraphic(
+                  icon: Icons.check_rounded,
+                  isDark: isDark,
+                ),
+              ),
+              SizedBox(height: tokens.gapSm),
+              Center(
+                child: Text(
+                  graphicCaption,
+                  style: typo.overline.copyWith(
+                    fontSize: 10,
+                    color: secondaryColor,
                   ),
                 ),
               ),
+              SizedBox(height: tokens.gapLg),
+
+              // Hero Headline Block
+              AuthHeroHeader(
+                eyebrow: eyebrow,
+                title: title,
+                subtitle: subtitle,
+                isDark: isDark,
+              ),
+              SizedBox(height: tokens.gapMd),
+
+              // Email Hairline Row
+              if (email.isNotEmpty) ...[
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.symmetric(vertical: tokens.gapSm),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      top: BorderSide(
+                        color: borderColor,
+                        width: AppSpacing.borderThin,
+                      ),
+                      bottom: BorderSide(
+                        color: borderColor,
+                        width: AppSpacing.borderThin,
+                      ),
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        emailLeadingIcon,
+                        size: AppSpacing.iconSm,
+                        color: secondaryColor,
+                      ),
+                      SizedBox(width: tokens.gapSm),
+                      Expanded(
+                        child: Text(
+                          email,
+                          style: typo.body.copyWith(
+                            fontWeight: FontWeight.w500,
+                            color: emailColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+
+              const Spacer(),
+              SizedBox(height: tokens.gapMd),
+
+              // Primary Action
+              AppButton(
+                text: buttonText,
+                variant: isDark
+                    ? AppButtonVariant.light
+                    : AppButtonVariant.dark,
+                trailing: const Icon(
+                  Icons.arrow_forward,
+                  size: AppSpacing.iconSm,
+                ),
+                onPressed: onButtonPressed,
+              ),
+              SizedBox(height: tokens.gapMd),
+
+              // Subtle Footer Caption
+              Center(
+                child: Text(
+                  footerCaption,
+                  style: (isDark ? typo.overline : typo.headlineItalic).copyWith(
+                    fontSize: isDark ? 10 : 18,
+                    fontWeight: isDark ? FontWeight.w500 : FontWeight.w400,
+                    letterSpacing: isDark ? 1.2 : 0.0,
+                    fontStyle: isDark ? FontStyle.normal : FontStyle.italic,
+                    color: AppColors.pebbleGrey,
+                  ),
+                ),
+              ),
+              SizedBox(height: tokens.gapXs),
             ],
           ),
         ),

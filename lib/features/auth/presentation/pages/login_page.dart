@@ -13,6 +13,7 @@ import 'package:campus_connect/features/auth/presentation/cubit/login_form_cubit
 import 'package:campus_connect/features/auth/presentation/cubit/login_form_state.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_scroll_shell.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/social_auth_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -103,24 +104,10 @@ class _LoginViewState extends State<_LoginView> {
       },
       child: Scaffold(
         backgroundColor: AppColors.pureWhite,
-        body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: tokens.formMaxWidth),
-              child: CustomScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                slivers: [
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: tokens.horizontalPadding,
-                        vertical: tokens.gapSm,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
+        body: AuthScrollShell(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
                           const AuthHeader(),
                           SizedBox(height: tokens.gapMd),
 
@@ -257,14 +244,8 @@ class _LoginViewState extends State<_LoginView> {
                               ),
                             ),
                           ),
-                          SizedBox(height: tokens.gapXs),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+              SizedBox(height: tokens.gapXs),
+            ],
           ),
         ),
       ),

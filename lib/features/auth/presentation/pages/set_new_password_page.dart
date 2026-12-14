@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/core/widgets/app_text_field.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
@@ -11,6 +14,7 @@ import 'package:campus_connect/features/auth/presentation/cubit/set_new_password
 import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_icon_badge.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_scroll_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -87,6 +91,8 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
     final isLoading = context.select<AuthBloc, bool>(
       (bloc) => bloc.state.maybeWhen(loading: () => true, orElse: () => false),
     );
@@ -111,154 +117,134 @@ class _SetNewPasswordViewState extends State<_SetNewPasswordView> {
       },
       child: Scaffold(
         backgroundColor: AppColors.pureWhite,
-        body: SafeArea(
-          child: CustomScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            slivers: [
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AuthHeader(
-                        onBackPressed: () =>
-                            context.router.replaceAll([const LoginRoute()]),
-                      ),
-                      const SizedBox(height: 28),
-                      const AuthIconBadge(icon: Icons.lock_outline_rounded),
-                      const SizedBox(height: 24),
-                      const AuthHeroHeader(
-                        eyebrow: 'A FRESH START',
-                        title: 'New password.\nSame community.',
-                        subtitle: 'Choose a new password for your account.',
-                      ),
-                      const SizedBox(height: 28),
+        body: AuthScrollShell(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AuthHeader(
+                onBackPressed: () =>
+                    context.router.replaceAll([const LoginRoute()]),
+              ),
+              SizedBox(height: tokens.gapMd),
+              const AuthIconBadge(icon: Icons.lock_outline_rounded),
+              SizedBox(height: tokens.gapMd),
+              const AuthHeroHeader(
+                eyebrow: 'A FRESH START',
+                title: 'New password.\nSame community.',
+                subtitle: 'Choose a new password for your account.',
+              ),
+              SizedBox(height: tokens.gapLg),
 
-                      // New password field
-                      BlocSelector<
-                        SetNewPasswordFormCubit,
-                        SetNewPasswordFormState,
-                        String?
-                      >(
-                        selector: (state) => state.password.errorMessage,
-                        builder: (context, errorText) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            AppTextField(
-                              label: 'New password',
-                              hintText: '••••••••••••',
-                              isPassword: true,
-                              focusNode: _passwordFocusNode,
-                              textInputAction: TextInputAction.next,
-                              errorText: errorText,
-                              onChanged: context
-                                  .read<SetNewPasswordFormCubit>()
-                                  .passwordChanged,
-                            ),
-                            if (errorText == null) ...[
-                              const SizedBox(height: 8),
-                              const Text(
-                                'Use at least 6 characters.',
-                                style: TextStyle(
-                                  fontFamily: 'Inter',
-                                  fontSize: 12,
-                                  color: AppColors.pebbleGrey,
-                                ),
-                              ),
-                            ],
-                          ],
+              // New password field
+              BlocSelector<
+                SetNewPasswordFormCubit,
+                SetNewPasswordFormState,
+                String?
+              >(
+                selector: (state) => state.password.errorMessage,
+                builder: (context, errorText) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppTextField(
+                      label: 'New password',
+                      hintText: '••••••••••••',
+                      isPassword: true,
+                      focusNode: _passwordFocusNode,
+                      textInputAction: TextInputAction.next,
+                      errorText: errorText,
+                      onChanged: context
+                          .read<SetNewPasswordFormCubit>()
+                          .passwordChanged,
+                    ),
+                    if (errorText == null) ...[
+                      const SizedBox(height: AppSpacing.microMd),
+                      Text(
+                        'Use at least 6 characters.',
+                        style: typo.caption.copyWith(
+                          color: AppColors.pebbleGrey,
                         ),
                       ),
-                      const SizedBox(height: 24),
+                    ],
+                  ],
+                ),
+              ),
+              SizedBox(height: tokens.gapMd),
 
-                      // Confirm new password field
-                      BlocSelector<
-                        SetNewPasswordFormCubit,
-                        SetNewPasswordFormState,
-                        String?
-                      >(
-                        selector: (state) => state.confirmPassword.errorMessage,
-                        builder: (context, errorText) => Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            AppTextField(
-                              label: 'Confirm new password',
-                              hintText: '••••••••••••',
-                              isPassword: true,
-                              focusNode: _confirmFocusNode,
-                              textInputAction: TextInputAction.done,
-                              errorText: errorText,
-                              onChanged: context
-                                  .read<SetNewPasswordFormCubit>()
-                                  .confirmPasswordChanged,
-                              onFieldSubmitted: (_) => _handleSubmit(),
-                            ),
-                            if (errorText == null) ...[
-                              const SizedBox(height: 8),
-                              const Text(
-                                'Re-enter your new password.',
-                                style: TextStyle(
-                                  fontFamily: 'Inter',
-                                  fontSize: 12,
-                                  color: AppColors.pebbleGrey,
-                                ),
-                              ),
-                            ],
-                          ],
+              // Confirm new password field
+              BlocSelector<
+                SetNewPasswordFormCubit,
+                SetNewPasswordFormState,
+                String?
+              >(
+                selector: (state) => state.confirmPassword.errorMessage,
+                builder: (context, errorText) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppTextField(
+                      label: 'Confirm new password',
+                      hintText: '••••••••••••',
+                      isPassword: true,
+                      focusNode: _confirmFocusNode,
+                      textInputAction: TextInputAction.done,
+                      errorText: errorText,
+                      onChanged: context
+                          .read<SetNewPasswordFormCubit>()
+                          .confirmPasswordChanged,
+                      onFieldSubmitted: (_) => _handleSubmit(),
+                    ),
+                    if (errorText == null) ...[
+                      const SizedBox(height: AppSpacing.microMd),
+                      Text(
+                        'Re-enter your new password.',
+                        style: typo.caption.copyWith(
+                          color: AppColors.pebbleGrey,
                         ),
                       ),
+                    ],
+                  ],
+                ),
+              ),
 
-                      const Spacer(),
-                      const SizedBox(height: 24),
+              const Spacer(),
+              SizedBox(height: tokens.gapMd),
 
-                      AppButton(
-                        text: 'Update password',
-                        variant: AppButtonVariant.dark,
-                        isLoading: isLoading,
-                        trailing: const Icon(Icons.arrow_forward, size: 18),
-                        onPressed: _handleSubmit,
+              AppButton(
+                text: 'Update password',
+                variant: AppButtonVariant.dark,
+                isLoading: isLoading,
+                trailing: const Icon(
+                  Icons.arrow_forward,
+                  size: AppSpacing.iconSm,
+                ),
+                onPressed: _handleSubmit,
+              ),
+              SizedBox(height: tokens.gapMd),
+
+              Center(
+                child: GestureDetector(
+                  onTap: () => context.router.replaceAll([const LoginRoute()]),
+                  child: Text.rich(
+                    TextSpan(
+                      text: 'Not now?  ',
+                      style: typo.bodyMuted.copyWith(
+                        color: AppColors.pebbleGrey,
                       ),
-                      const SizedBox(height: 20),
-
-                      Center(
-                        child: GestureDetector(
-                          onTap: () =>
-                              context.router.replaceAll([const LoginRoute()]),
-                          child: RichText(
-                            text: const TextSpan(
-                              text: 'Not now?  ',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 13,
-                                color: AppColors.pebbleGrey,
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: 'Back to log in',
-                                  style: TextStyle(
-                                    fontFamily: 'Inter',
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.inkBlack,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: AppColors.inkBlack,
-                                  ),
-                                ),
-                              ],
-                            ),
+                      children: [
+                        TextSpan(
+                          text: 'Back to log in',
+                          style: typo.label.copyWith(
+                            color: AppColors.inkBlack,
+                            decoration: TextDecoration.underline,
+                            decorationColor: AppColors.inkBlack,
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 16),
-                    ],
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
                   ),
                 ),
               ),
+              SizedBox(height: tokens.gapSm),
             ],
           ),
         ),

@@ -1,4 +1,6 @@
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 
 class OrbitingMailGraphic extends StatefulWidget {
@@ -36,6 +38,12 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
 
   @override
   Widget build(BuildContext context) {
+    final outerSize = context.tokens.orbitGraphicSize;
+    final middleSize = outerSize * (104 / 140);
+    final centerSize = outerSize * (70 / 140);
+    final iconSize = outerSize * (26 / 140);
+    final dotSize = (outerSize * (8 / 140)).clamp(6.0, 10.0);
+
     final ringColor = widget.isDark
         ? AppColors.borderGrey
         : AppColors.hairlineBorder;
@@ -57,8 +65,8 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
         RotationTransition(
           turns: _controller,
           child: SizedBox(
-            width: 140,
-            height: 140,
+            width: outerSize,
+            height: outerSize,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -68,7 +76,7 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
                     shape: BoxShape.circle,
                     border: Border.all(
                       color: ringColor,
-                      width: 1,
+                      width: AppSpacing.borderThin,
                     ),
                   ),
                 ),
@@ -76,10 +84,10 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
                 Align(
                   alignment: Alignment.topCenter,
                   child: Transform.translate(
-                    offset: const Offset(0, -3.5),
+                    offset: Offset(0, -dotSize / 2),
                     child: Container(
-                      width: 8,
-                      height: 8,
+                      width: dotSize,
+                      height: dotSize,
                       decoration: BoxDecoration(
                         color: dotColor,
                         shape: BoxShape.circle,
@@ -94,18 +102,21 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
 
         // 2. Static Middle Ring
         Container(
-          width: 104,
-          height: 104,
+          width: middleSize,
+          height: middleSize,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: ringColor, width: 1),
+            border: Border.all(
+              color: ringColor,
+              width: AppSpacing.borderThin,
+            ),
           ),
         ),
 
         // 3. Static Center Circle + Icon
         Container(
-          width: 70,
-          height: 70,
+          width: centerSize,
+          height: centerSize,
           decoration: BoxDecoration(
             color: badgeBg,
             shape: BoxShape.circle,
@@ -113,7 +124,7 @@ class OrbitingMailGraphicState extends State<OrbitingMailGraphic>
           child: Icon(
             widget.icon,
             color: iconColor,
-            size: 26,
+            size: iconSize,
           ),
         ),
       ],

@@ -1,6 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:campus_connect/core/forms/email_input.dart';
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
 import 'package:campus_connect/core/widgets/app_text_field.dart';
 import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
@@ -9,6 +12,7 @@ import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/auth_icon_badge.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_scroll_shell.dart';
 import 'package:campus_connect/features/auth/presentation/widgets/mail_sent_template.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -46,9 +50,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   void _onEmailChanged(String value) {
     setState(() {
-      _email = _email.isPure
-          ? EmailInput.pure(value)
-          : EmailInput.dirty(value);
+      _email = _email.isPure ? EmailInput.pure(value) : EmailInput.dirty(value);
     });
   }
 
@@ -66,6 +68,8 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
     final isLoading = context.select<AuthBloc, bool>(
       (bloc) => bloc.state.maybeWhen(loading: () => true, orElse: () => false),
     );
@@ -117,112 +121,96 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
               onBackPressed: () => setState(() => _linkSent = false),
             )
           : Scaffold(
-        backgroundColor: AppColors.pureWhite,
-        body: SafeArea(
-          child: CustomScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            slivers: [
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 24,
-                    vertical: 12,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // 1. Top Navigation Bar
-                      const AuthHeader(),
-                      const SizedBox(height: 28),
+              backgroundColor: AppColors.pureWhite,
+              body: AuthScrollShell(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // 1. Top Navigation Bar
+                    const AuthHeader(),
+                    SizedBox(height: tokens.gapMd),
 
-                      // 2. Key Badge Icon
-                      const AuthIconBadge(icon: Icons.vpn_key_outlined),
-                      const SizedBox(height: 24),
+                    // 2. Key Badge Icon
+                    const AuthIconBadge(icon: Icons.vpn_key_outlined),
+                    SizedBox(height: tokens.gapMd),
 
-                      // 3. Hero Headline Block
-                      const AuthHeroHeader(
-                        eyebrow: "LET'S GET YOU BACK IN",
-                        title: 'Forgot your\npassword?',
-                        subtitle:
-                            "It happens. Enter your account email and we'll send you a link to reset your password.",
+                    // 3. Hero Headline Block
+                    const AuthHeroHeader(
+                      eyebrow: "LET'S GET YOU BACK IN",
+                      title: 'Forgot your\npassword?',
+                      subtitle:
+                          "It happens. Enter your account email and we'll send you a link to reset your password.",
+                    ),
+                    SizedBox(height: tokens.gapLg),
+
+                    // 4. Email Input
+                    AppTextField(
+                      label: 'Email address',
+                      hintText: 'you@example.com',
+                      focusNode: _emailFocusNode,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.done,
+                      errorText: _email.errorMessage,
+                      onChanged: _onEmailChanged,
+                      onFieldSubmitted: (_) => _handleSubmit(),
+                    ),
+
+                    const Spacer(),
+                    SizedBox(height: tokens.gapMd),
+
+                    // 5. Primary CTA Button
+                    AppButton(
+                      text: 'Send reset link',
+                      variant: AppButtonVariant.dark,
+                      isLoading: isLoading,
+                      trailing: const Icon(
+                        Icons.arrow_forward,
+                        size: AppSpacing.iconSm,
                       ),
-                      const SizedBox(height: 28),
+                      onPressed: _handleSubmit,
+                    ),
+                    SizedBox(height: tokens.gapMd),
 
-                      // 4. Email Input
-                      AppTextField(
-                        label: 'Email address',
-                        hintText: 'you@example.com',
-                        focusNode: _emailFocusNode,
-                        keyboardType: TextInputType.emailAddress,
-                        textInputAction: TextInputAction.done,
-                        errorText: _email.errorMessage,
-                        onChanged: _onEmailChanged,
-                        onFieldSubmitted: (_) => _handleSubmit(),
-                      ),
-
-                      const Spacer(),
-                      const SizedBox(height: 24),
-
-                      // 5. Primary CTA Button
-                      AppButton(
-                        text: 'Send reset link',
-                        variant: AppButtonVariant.dark,
-                        isLoading: isLoading,
-                        trailing: const Icon(Icons.arrow_forward, size: 18),
-                        onPressed: _handleSubmit,
-                      ),
-                      const SizedBox(height: 20),
-
-                      // 6. Footer Links
-                      Center(
-                        child: GestureDetector(
-                          onTap: () => context.router.maybePop(),
-                          child: RichText(
-                            text: const TextSpan(
-                              text: 'Remembered it?  ',
-                              style: TextStyle(
-                                fontFamily: 'Inter',
-                                fontSize: 13,
-                                color: AppColors.pebbleGrey,
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: 'Back to log in',
-                                  style: TextStyle(
-                                    fontFamily: 'Inter',
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.inkBlack,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: AppColors.inkBlack,
-                                  ),
-                                ),
-                              ],
+                    // 6. Footer Links
+                    Center(
+                      child: GestureDetector(
+                        onTap: () => context.router.maybePop(),
+                        child: Text.rich(
+                          TextSpan(
+                            text: 'Remembered it?  ',
+                            style: typo.bodyMuted.copyWith(
+                              color: AppColors.pebbleGrey,
                             ),
+                            children: [
+                              TextSpan(
+                                text: 'Back to log in',
+                                style: typo.label.copyWith(
+                                  color: AppColors.inkBlack,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: AppColors.inkBlack,
+                                ),
+                              ),
+                            ],
                           ),
+                          textAlign: TextAlign.center,
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      const Center(
-                        child: Text(
-                          'A fresh start is just an email away.',
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontSize: 11.5,
-                            color: AppColors.pebbleGrey,
-                          ),
+                    ),
+                    SizedBox(height: tokens.gapSm),
+                    Center(
+                      child: Text(
+                        'A fresh start is just an email away.',
+                        style: typo.caption.copyWith(
+                          fontSize: 11.5,
+                          color: AppColors.pebbleGrey,
                         ),
                       ),
-                      const SizedBox(height: 16),
-                    ],
-                  ),
+                    ),
+                    SizedBox(height: tokens.gapSm),
+                  ],
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
+            ),
     );
   }
 }

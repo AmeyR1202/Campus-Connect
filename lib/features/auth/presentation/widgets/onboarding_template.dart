@@ -1,7 +1,11 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
 import 'package:campus_connect/core/widgets/app_button.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_scroll_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -24,7 +28,10 @@ class OnboardingTemplate extends StatelessWidget {
     required this.subtitle,
     required this.currentStep,
     required this.buttonText,
-    this.buttonTrailing = const Icon(Icons.arrow_forward, size: 18),
+    this.buttonTrailing = const Icon(
+      Icons.arrow_forward,
+      size: AppSpacing.iconSm,
+    ),
     required this.onButtonPressed,
     this.isDark = false,
     this.onSkipPressed,
@@ -33,6 +40,8 @@ class OnboardingTemplate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
     final backgroundColor = isDark ? AppColors.pureBlack : AppColors.pureWhite;
     final textColor = isDark ? AppColors.warmIvory : AppColors.pureBlack;
     final secondaryTextColor = isDark
@@ -49,146 +58,131 @@ class OnboardingTemplate extends StatelessWidget {
             ),
       child: Scaffold(
         backgroundColor: backgroundColor,
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // 1. Top Bar: "Campus Connect" + "Skip"
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      "Campus Connect",
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.3,
-                        color: textColor,
-                      ),
+        body: AuthScrollShell(
+          dismissKeyboardOnDrag: false,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. Top Bar: "Campus Connect" + "Skip"
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Campus Connect',
+                    style: typo.button.copyWith(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.3,
+                      color: textColor,
                     ),
-                    TextButton(
-                      onPressed:
-                          onSkipPressed ??
-                          () => context.router.push(const LoginRoute()),
-                      style: TextButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        minimumSize: Size.zero,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                      ),
-                      child: Text(
-                        'Skip',
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: secondaryTextColor,
-                        ),
-                      ),
+                  ),
+                  TextButton(
+                    onPressed:
+                        onSkipPressed ??
+                        () => context.router.push(const LoginRoute()),
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-
-                // 2. Hero Card
-                card,
-
-                // Spacer 1: Balanced breathing room above typography
-                const Spacer(flex: 1),
-
-                // 3. Headline & Subtitle
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontFamily: 'InstrumentSerif',
-                    fontSize: 56,
-                    height: 1.0,
-                    letterSpacing: -0.5,
-                    color: textColor,
-                  ),
-                ),
-                const SizedBox(height: 14),
-
-                Text(
-                  subtitle,
-                  style: TextStyle(
-                    fontFamily: 'Inter',
-                    fontSize: 14,
-                    fontWeight: FontWeight.w400,
-                    height: 1.45,
-                    color: secondaryTextColor,
-                  ),
-                ),
-
-                // Spacer 2: Balanced breathing room above actions
-                const Spacer(flex: 1),
-
-                // 4. Dash Indicators
-                Row(
-                  children: [
-                    _buildDash(stepIndex: 0),
-                    const SizedBox(width: 6),
-                    _buildDash(stepIndex: 1),
-                    const SizedBox(width: 6),
-                    _buildDash(stepIndex: 2),
-                    const Spacer(),
-                    Text(
-                      '0${currentStep + 1} / 03',
-                      style: TextStyle(
-                        fontFamily: 'Inter',
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
+                    child: Text(
+                      'Skip',
+                      style: typo.bodyMedium.copyWith(
+                        fontSize: 16,
                         color: secondaryTextColor,
                       ),
                     ),
-                  ],
-                ),
-                const SizedBox(height: 16),
+                  ),
+                ],
+              ),
+              SizedBox(height: tokens.gapSm),
 
-                // 5. CTA Button
-                AppButton(
-                  text: buttonText,
-                  variant: isDark
-                      ? AppButtonVariant.light
-                      : AppButtonVariant.dark,
-                  trailing: buttonTrailing,
-                  onPressed: onButtonPressed,
-                ),
-                const SizedBox(height: 24),
+              // 2. Hero Card
+              card,
 
-                // 6. Login Link Footer
-                Center(
-                  child: GestureDetector(
-                    onTap:
-                        onLoginPressed ??
-                        () => context.router.push(const LoginRoute()),
-                    child: RichText(
-                      text: TextSpan(
-                        text: "Already a part of it? ",
-                        style: const TextStyle(
-                          fontFamily: 'Inter',
-                          color: AppColors.textSecondary,
-                          fontSize: 13,
-                        ),
-                        children: [
-                          TextSpan(
-                            text: "Log in",
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              color: textColor,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
+              // Spacer 1: Balanced breathing room above typography
+              const Spacer(flex: 1),
+              SizedBox(height: tokens.gapSm),
+
+              // 3. Headline & Subtitle
+              Text(
+                title,
+                style: typo.displayHero.copyWith(
+                  fontSize: tokens.onboardingHeroSize,
+                  color: textColor,
+                ),
+              ),
+              SizedBox(height: tokens.gapSm),
+
+              Text(
+                subtitle,
+                style: typo.body.copyWith(color: secondaryTextColor),
+              ),
+
+              // Spacer 2: Balanced breathing room above actions
+              const Spacer(flex: 1),
+              SizedBox(height: tokens.gapSm),
+
+              // 4. Dash Indicators
+              Row(
+                children: [
+                  _buildDash(stepIndex: 0),
+                  const SizedBox(width: AppSpacing.microSm),
+                  _buildDash(stepIndex: 1),
+                  const SizedBox(width: AppSpacing.microSm),
+                  _buildDash(stepIndex: 2),
+                  const Spacer(),
+                  Text(
+                    '0${currentStep + 1} / 03',
+                    style: typo.caption.copyWith(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: secondaryTextColor,
                     ),
                   ),
+                ],
+              ),
+              SizedBox(height: tokens.gapSm),
+
+              // 5. CTA Button
+              AppButton(
+                text: buttonText,
+                variant: isDark
+                    ? AppButtonVariant.light
+                    : AppButtonVariant.dark,
+                trailing: buttonTrailing,
+                onPressed: onButtonPressed,
+              ),
+              SizedBox(height: tokens.gapMd),
+
+              // 6. Login Link Footer
+              Center(
+                child: GestureDetector(
+                  onTap:
+                      onLoginPressed ??
+                      () => context.router.push(const LoginRoute()),
+                  child: Text.rich(
+                    TextSpan(
+                      text: 'Already a part of it? ',
+                      style: typo.bodyMuted.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: 'Log in',
+                          style: typo.bodyMuted.copyWith(
+                            color: textColor,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-                const SizedBox(height: 20),
-              ],
-            ),
+              ),
+              SizedBox(height: tokens.gapSm),
+            ],
           ),
         ),
       ),
