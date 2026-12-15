@@ -1,0 +1,194 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:campus_connect/core/forms/email_input.dart';
+import 'package:campus_connect/core/responsive/responsive_scope.dart';
+import 'package:campus_connect/core/theme/app_colors.dart';
+import 'package:campus_connect/core/theme/app_spacing.dart';
+import 'package:campus_connect/core/theme/app_typography.dart';
+import 'package:campus_connect/core/utils/app_snackbar.dart';
+import 'package:campus_connect/core/widgets/app_button.dart';
+import 'package:campus_connect/core/widgets/app_text_field.dart';
+import 'package:campus_connect/features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:campus_connect/features/auth/presentation/bloc/auth_event.dart';
+import 'package:campus_connect/features/auth/presentation/bloc/auth_state.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_footer_link.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_header.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_hero_header.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_icon_badge.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/auth_scroll_shell.dart';
+import 'package:campus_connect/features/auth/presentation/widgets/mail_sent_template.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+@RoutePage()
+class ForgotPasswordPage extends StatefulWidget {
+  const ForgotPasswordPage({super.key});
+
+  @override
+  State<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
+}
+
+class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
+  late final FocusNode _emailFocusNode;
+  EmailInput _email = const EmailInput.pure();
+  bool _submitted = false;
+  bool _linkSent = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _emailFocusNode = FocusNode()
+      ..addListener(() {
+        if (!_emailFocusNode.hasFocus && _email.isPure) {
+          setState(() => _email = EmailInput.dirty(_email.value));
+        }
+      });
+  }
+
+  @override
+  void dispose() {
+    _emailFocusNode.dispose();
+    super.dispose();
+  }
+
+  void _onEmailChanged(String value) {
+    setState(() {
+      _email = _email.isPure ? EmailInput.pure(value) : EmailInput.dirty(value);
+    });
+  }
+
+  void _handleSubmit() {
+    final dirtyEmail = EmailInput.dirty(_email.value);
+    setState(() => _email = dirtyEmail);
+
+    if (dirtyEmail.isValid) {
+      _submitted = true;
+      context.read<AuthBloc>().add(
+        SendPasswordResetSubmitted(email: dirtyEmail.value.trim()),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = context.tokens;
+    final typo = context.typo;
+    final isLoading = context.select<AuthBloc, bool>(
+      (bloc) => bloc.state.maybeWhen(loading: () => true, orElse: () => false),
+    );
+
+    return BlocListener<AuthBloc, AuthState>(
+      listenWhen: (previous, current) =>
+          ModalRoute.of(context)?.isCurrent ?? false,
+      listener: (context, state) {
+        state.whenOrNull(
+          failure: (failure) {
+            _submitted = false;
+            context.showErrorSnackBar(failure.message);
+          },
+          unauthenticated: () {
+            if (_submitted) {
+              setState(() {
+                _submitted = false;
+                _linkSent = true;
+              });
+            }
+          },
+        );
+      },
+      child: _linkSent
+          ? MailSentTemplate(
+              isLoading: isLoading,
+              loadingText: 'Sending reset link...',
+              graphicCaption: 'YOUR WAY BACK IN',
+              eyebrow: 'RESET LINK SENT',
+              title: 'Mail on its way.',
+              subtitle:
+                  'Check your inbox for a password-reset link. Follow the link to choose a new password.',
+              email: _email.value.trim(),
+              leftActionLabel: 'Resend reset link',
+              onLeftActionTap: () {
+                context.read<AuthBloc>().add(
+                  SendPasswordResetSubmitted(email: _email.value.trim()),
+                );
+                context.showSuccessSnackBar('Reset link resent!');
+              },
+              rightActionLabel: 'Back to log in',
+              onRightActionTap: () => context.router.maybePop(),
+              onBackPressed: () => setState(() => _linkSent = false),
+            )
+          : Scaffold(
+              backgroundColor: AppColors.pureWhite,
+              body: AuthScrollShell(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // 1. Top Navigation Bar
+                    const AuthHeader(),
+                    SizedBox(height: tokens.gapMd),
+
+                    // 2. Key Badge Icon
+                    const AuthIconBadge(icon: Icons.vpn_key_outlined),
+                    SizedBox(height: tokens.gapMd),
+
+                    // 3. Hero Headline Block
+                    const AuthHeroHeader(
+                      eyebrow: "LET'S GET YOU BACK IN",
+                      title: 'Forgot your\npassword?',
+                      subtitle:
+                          "It happens. Enter your account email and we'll send you a link to reset your password.",
+                    ),
+                    SizedBox(height: tokens.gapLg),
+
+                    // 4. Email Input
+                    AppTextField(
+                      label: 'Email address',
+                      hintText: 'you@example.com',
+                      focusNode: _emailFocusNode,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.done,
+                      errorText: _email.errorMessage,
+                      onChanged: _onEmailChanged,
+                      onFieldSubmitted: (_) => _handleSubmit(),
+                    ),
+
+                    const Spacer(),
+                    SizedBox(height: tokens.gapMd),
+
+                    // 5. Primary CTA Button
+                    AppButton(
+                      text: 'Send reset link',
+                      variant: AppButtonVariant.dark,
+                      isLoading: isLoading,
+                      trailing: const Icon(
+                        Icons.arrow_forward,
+                        size: AppSpacing.iconSm,
+                      ),
+                      onPressed: _handleSubmit,
+                    ),
+                    SizedBox(height: tokens.gapMd),
+
+                    // 6. Footer Links
+                    AuthFooterLink(
+                      prompt: 'Remembered it?  ',
+                      actionLabel: 'Back to log in',
+                      underlineAction: true,
+                      onTap: () => context.router.maybePop(),
+                    ),
+                    SizedBox(height: tokens.gapSm),
+                    Center(
+                      child: Text(
+                        'A fresh start is just an email away.',
+                        style: typo.caption.copyWith(
+                          fontSize: 11.5,
+                          color: AppColors.pebbleGrey,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: tokens.gapSm),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+}
