@@ -1,5 +1,5 @@
-import 'package:campus_connect/features/timetable/domain/enums/day_of_week.dart';
-import 'package:campus_connect/features/timetable/domain/enums/lecture_type.dart';
+import 'package:campus_connect/core/enums/day_of_week.dart';
+import 'package:campus_connect/core/enums/lecture_type.dart';
 import 'package:equatable/equatable.dart';
 
 class LectureEntity extends Equatable {
@@ -13,7 +13,7 @@ class LectureEntity extends Equatable {
   final String room;
   final DateTime? updatedAt;
 
-  LectureEntity({
+  const LectureEntity({
     required this.lectureId,
     required this.userId,
     required this.subjectName,

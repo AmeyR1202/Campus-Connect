@@ -14,7 +14,7 @@ enum DayOfWeek {
   const DayOfWeek(this.shortLabel, this.fullLabel, this.weekday);
 
   static DayOfWeek fromDateTime(DateTime date) =>
-      DayOfWeek.values.firstWhere((d) => d.weekday == d.weekday);
+      DayOfWeek.values.firstWhere((d) => d.weekday == date.weekday);
 
   static DayOfWeek fromName(String value) => DayOfWeek.values.firstWhere(
     (d) => d.name == value.toLowerCase(),
