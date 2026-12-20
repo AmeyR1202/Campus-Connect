@@ -1,4 +1,5 @@
 import 'package:campus_connect/core/entities/user_entity.dart';
+import 'package:campus_connect/core/error/repository_guard.dart';
 import 'package:campus_connect/features/auth/data/datasources/firebase_auth_datasource.dart';
 import 'package:campus_connect/features/auth/data/datasources/firestore_user_datasource.dart';
 import 'package:campus_connect/features/auth/data/models/user_model.dart';
@@ -319,18 +320,13 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   Future<Either<AuthFailures, T>> _guard<T>(Future<T> Function() action) async {
-    try {
-      final result = await action();
-      return Right(result);
-    } on AuthFailures catch (failure) {
-      return Left(failure);
-    } on FirebaseAuthException catch (e) {
-      return Left(_mapFirebaseAuthException(e));
-    } on FirebaseException catch (e) {
-      return Left(AuthServerFailure(e.message ?? 'A database error occurred.'));
-    } catch (e) {
-      return Left(AuthServerFailure(e.toString()));
-    }
+    return RepositoryGuard.guardRepository<AuthFailures, T>(
+      action,
+      onFirebaseAuthException: _mapFirebaseAuthException,
+      onFirebaseException: (e) =>
+          AuthServerFailure(e.message ?? 'A database error occurred.'),
+      onUnexpectedError: (e) => AuthServerFailure(e.toString()),
+    );
   }
 
   AuthFailures _mapFirebaseAuthException(FirebaseAuthException e) {
