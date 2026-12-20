@@ -100,6 +100,11 @@ class TimetableRepositoryImpl implements TimetableRepository {
       //      then remove locally via `_localDatasource.hardDeleteLecture(row.lecture.lectureId)`.
       //    - Else: push to `_remoteDatasource.upsertLecture(row.lecture)`,
       //      then mark synced via `_localDatasource.markAsSynced(row.lecture.lectureId)`.
+
+      /// Pulling before pushing resurrects deleted items & overwrites offline edits.
+      /// If you deleted a lecture offline (isDeleted = true) or edited it offline (isSynced = false)
+      /// and called fetchLectures + cacheRemoteLectures first, Firestore still has the old version —
+      /// so the local cache would resurrect the deleted lecture or overwrite your offline edit with stale server data.
       for (final row in pendingLectures) {
         if (row.isDeleted) {
           await _remoteDatasource.deleteLecture(
