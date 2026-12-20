@@ -27,6 +27,15 @@ class AppRouter extends RootStackRouter {
     AutoRoute(page: ForgotPasswordRoute.page),
     AutoRoute(page: SetNewPasswordRoute.page),
     AutoRoute(page: PasswordUpdatedRoute.page),
-    AutoRoute(page: HomeRoute.page, guards: [_authGuard]),
+    AutoRoute(
+      page: HomeRoute.page,
+      guards: [_authGuard],
+      children: [
+        AutoRoute(page: HomeRoute.page, initial: true),
+        AutoRoute(page: AttendanceRoute.page),
+        AutoRoute(page: ManageTimetableRoute.page),
+        AutoRoute(page: ProfileRoute.page),
+      ],
+    ),
   ];
 }

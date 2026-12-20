@@ -44,7 +44,7 @@ class AccountReadyPage extends StatelessWidget {
       buttonText: user.signedIn ? 'Enter Campus Connect' : 'Continue to log in',
       onButtonPressed: () {
         context.router.replaceAll([
-          user.signedIn ? const HomeRoute() : const LoginRoute(),
+          user.signedIn ? const MainShellRoute() : const LoginRoute(),
         ]);
       },
       footerCaption: 'WELCOME TO YOUR CAMPUS, YOUR CONVERSATION',

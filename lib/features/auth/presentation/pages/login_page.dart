@@ -96,7 +96,8 @@ class _LoginViewState extends State<_LoginView> {
           failure: (failure) => context.showErrorSnackBar(failure.message),
           unverified: (_) =>
               context.router.replaceAll([const VerifyEmailRoute()]),
-          authenticated: (_) => context.router.replaceAll([const HomeRoute()]),
+          authenticated: (_) =>
+              context.router.replaceAll([const MainShellRoute()]),
         );
       },
       child: Scaffold(

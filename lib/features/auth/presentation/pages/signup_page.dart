@@ -105,7 +105,8 @@ class _SignUpViewState extends State<_SignUpView> {
           failure: (failure) => context.showErrorSnackBar(failure.message),
           unverified: (_) =>
               context.router.replaceAll([const VerifyEmailRoute()]),
-          authenticated: (_) => context.router.replaceAll([const HomeRoute()]),
+          authenticated: (_) =>
+              context.router.replaceAll([const MainShellRoute()]),
         );
       },
       child: Scaffold(
