@@ -6,6 +6,7 @@ abstract final class AppSpacing {
 
   static const double radiusMd = 12.0;
   static const double radiusLg = 14.0;
+  static const double radiusXl = 16.0;
 
   static const double iconSm = 18.0;
   static const double iconMd = 22.0;
