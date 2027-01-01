@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:campus_connect/core/enums/day_of_week.dart';
 import 'package:campus_connect/core/responsive/responsive_scope.dart';
 import 'package:campus_connect/core/routes/app_router.gr.dart';
 import 'package:campus_connect/core/theme/app_colors.dart';
@@ -9,6 +10,8 @@ import 'package:campus_connect/features/home/presentation/widgets/bunk_planning_
 import 'package:campus_connect/features/home/presentation/widgets/campus_features_grid.dart';
 import 'package:campus_connect/features/home/presentation/widgets/home_header_widget.dart';
 import 'package:campus_connect/features/home/presentation/widgets/todays_lectures_strip.dart';
+import 'package:campus_connect/features/timetable/presentation/bloc/timetable_bloc.dart';
+import 'package:campus_connect/features/timetable/presentation/bloc/timetable_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -74,9 +77,15 @@ class HomePage extends StatelessWidget {
                   onInDangerTap: () => _switchTab(context, 1),
                 ),
                 SizedBox(height: tokens.gapSm),
-                TodaysLecturesStrip(
-                  lectureCount: 0,
-                  onTap: () => _switchTab(context, 2),
+                BlocSelector<TimetableBloc, TimetableState, int>(
+                  selector: (state) {
+                    final today = DayOfWeek.fromDateTime((DateTime.now()));
+                    return state.lectures.where((l) => l.day == today).length;
+                  },
+                  builder: (context, todayCount) => TodaysLecturesStrip(
+                    lectureCount: todayCount,
+                    onTap: () => _switchTab(context, 2),
+                  ),
                 ),
                 SizedBox(height: tokens.gapSm),
                 BunkPlanningCard(

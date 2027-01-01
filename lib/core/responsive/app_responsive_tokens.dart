@@ -65,9 +65,9 @@ class AppResponsiveTokens extends Equatable {
 
     // Height-driven typography
     final heroFontSize = switch (heightClass) {
-      AppHeightClass.compact => 36.0,
-      AppHeightClass.regular => 44.0,
-      AppHeightClass.expanded => 50.0,
+      AppHeightClass.compact => 32.0,
+      AppHeightClass.regular => 38.0,
+      AppHeightClass.expanded => 42.0,
     };
 
     final onboardingHeroSize = switch (heightClass) {
@@ -78,21 +78,21 @@ class AppResponsiveTokens extends Equatable {
 
     // Height-driven spacing
     final gapXs = switch (heightClass) {
-      AppHeightClass.compact => 6.0,
-      AppHeightClass.regular => 8.0,
+      AppHeightClass.compact => 4.0,
+      AppHeightClass.regular => 6.0,
       AppHeightClass.expanded => 8.0,
     };
 
     final gapSm = switch (heightClass) {
-      AppHeightClass.compact => 10.0,
-      AppHeightClass.regular => 12.0,
-      AppHeightClass.expanded => 16.0,
+      AppHeightClass.compact => 8.0,
+      AppHeightClass.regular => 10.0,
+      AppHeightClass.expanded => 12.0,
     };
 
     final gapMd = switch (heightClass) {
-      AppHeightClass.compact => 14.0,
-      AppHeightClass.regular => 20.0,
-      AppHeightClass.expanded => 24.0,
+      AppHeightClass.compact => 12.0,
+      AppHeightClass.regular => 16.0,
+      AppHeightClass.expanded => 20.0,
     };
 
     final gapLg = switch (heightClass) {

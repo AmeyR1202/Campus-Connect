@@ -21,5 +21,6 @@ abstract class TimetableState with _$TimetableState {
     @Default(false) bool isLoading,
     @Default(false) bool isSyncing,
     TimetableFailures? failure,
+    @Default(false) bool isSubmitting,
   }) = _TimetableState;
 }

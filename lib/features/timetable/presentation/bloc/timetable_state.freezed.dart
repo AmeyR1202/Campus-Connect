@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TimetableState {
 
- List<LectureEntity> get lectures; DayOfWeek get selectedDay; bool get isLoading; bool get isSyncing; TimetableFailures? get failure;
+ List<LectureEntity> get lectures; DayOfWeek get selectedDay; bool get isLoading; bool get isSyncing; TimetableFailures? get failure; bool get isSubmitting;
 /// Create a copy of TimetableState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -25,16 +25,16 @@ $TimetableStateCopyWith<TimetableState> get copyWith => _$TimetableStateCopyWith
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is TimetableState&&const DeepCollectionEquality().equals(other.lectures, lectures)&&(identical(other.selectedDay, selectedDay) || other.selectedDay == selectedDay)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isSyncing, isSyncing) || other.isSyncing == isSyncing)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TimetableState&&const DeepCollectionEquality().equals(other.lectures, lectures)&&(identical(other.selectedDay, selectedDay) || other.selectedDay == selectedDay)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isSyncing, isSyncing) || other.isSyncing == isSyncing)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.isSubmitting, isSubmitting) || other.isSubmitting == isSubmitting));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(lectures),selectedDay,isLoading,isSyncing,failure);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(lectures),selectedDay,isLoading,isSyncing,failure,isSubmitting);
 
 @override
 String toString() {
-  return 'TimetableState(lectures: $lectures, selectedDay: $selectedDay, isLoading: $isLoading, isSyncing: $isSyncing, failure: $failure)';
+  return 'TimetableState(lectures: $lectures, selectedDay: $selectedDay, isLoading: $isLoading, isSyncing: $isSyncing, failure: $failure, isSubmitting: $isSubmitting)';
 }
 
 
@@ -45,7 +45,7 @@ abstract mixin class $TimetableStateCopyWith<$Res>  {
   factory $TimetableStateCopyWith(TimetableState value, $Res Function(TimetableState) _then) = _$TimetableStateCopyWithImpl;
 @useResult
 $Res call({
- List<LectureEntity> lectures, DayOfWeek selectedDay, bool isLoading, bool isSyncing, TimetableFailures? failure
+ List<LectureEntity> lectures, DayOfWeek selectedDay, bool isLoading, bool isSyncing, TimetableFailures? failure, bool isSubmitting
 });
 
 
@@ -62,14 +62,15 @@ class _$TimetableStateCopyWithImpl<$Res>
 
 /// Create a copy of TimetableState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? lectures = null,Object? selectedDay = null,Object? isLoading = null,Object? isSyncing = null,Object? failure = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? lectures = null,Object? selectedDay = null,Object? isLoading = null,Object? isSyncing = null,Object? failure = freezed,Object? isSubmitting = null,}) {
   return _then(_self.copyWith(
 lectures: null == lectures ? _self.lectures : lectures // ignore: cast_nullable_to_non_nullable
 as List<LectureEntity>,selectedDay: null == selectedDay ? _self.selectedDay : selectedDay // ignore: cast_nullable_to_non_nullable
 as DayOfWeek,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,isSyncing: null == isSyncing ? _self.isSyncing : isSyncing // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as TimetableFailures?,
+as TimetableFailures?,isSubmitting: null == isSubmitting ? _self.isSubmitting : isSubmitting // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -154,10 +155,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LectureEntity> lectures,  DayOfWeek selectedDay,  bool isLoading,  bool isSyncing,  TimetableFailures? failure)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<LectureEntity> lectures,  DayOfWeek selectedDay,  bool isLoading,  bool isSyncing,  TimetableFailures? failure,  bool isSubmitting)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TimetableState() when $default != null:
-return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing,_that.failure);case _:
+return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing,_that.failure,_that.isSubmitting);case _:
   return orElse();
 
 }
@@ -175,10 +176,10 @@ return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LectureEntity> lectures,  DayOfWeek selectedDay,  bool isLoading,  bool isSyncing,  TimetableFailures? failure)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<LectureEntity> lectures,  DayOfWeek selectedDay,  bool isLoading,  bool isSyncing,  TimetableFailures? failure,  bool isSubmitting)  $default,) {final _that = this;
 switch (_that) {
 case _TimetableState():
-return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing,_that.failure);case _:
+return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing,_that.failure,_that.isSubmitting);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -195,10 +196,10 @@ return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LectureEntity> lectures,  DayOfWeek selectedDay,  bool isLoading,  bool isSyncing,  TimetableFailures? failure)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<LectureEntity> lectures,  DayOfWeek selectedDay,  bool isLoading,  bool isSyncing,  TimetableFailures? failure,  bool isSubmitting)?  $default,) {final _that = this;
 switch (_that) {
 case _TimetableState() when $default != null:
-return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing,_that.failure);case _:
+return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing,_that.failure,_that.isSubmitting);case _:
   return null;
 
 }
@@ -210,7 +211,7 @@ return $default(_that.lectures,_that.selectedDay,_that.isLoading,_that.isSyncing
 
 
 class _TimetableState extends TimetableState {
-  const _TimetableState({final  List<LectureEntity> lectures = const [], required this.selectedDay, this.isLoading = false, this.isSyncing = false, this.failure}): _lectures = lectures,super._();
+  const _TimetableState({final  List<LectureEntity> lectures = const [], required this.selectedDay, this.isLoading = false, this.isSyncing = false, this.failure, this.isSubmitting = false}): _lectures = lectures,super._();
   
 
  final  List<LectureEntity> _lectures;
@@ -224,6 +225,7 @@ class _TimetableState extends TimetableState {
 @override@JsonKey() final  bool isLoading;
 @override@JsonKey() final  bool isSyncing;
 @override final  TimetableFailures? failure;
+@override@JsonKey() final  bool isSubmitting;
 
 /// Create a copy of TimetableState
 /// with the given fields replaced by the non-null parameter values.
@@ -235,16 +237,16 @@ _$TimetableStateCopyWith<_TimetableState> get copyWith => __$TimetableStateCopyW
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TimetableState&&const DeepCollectionEquality().equals(other._lectures, _lectures)&&(identical(other.selectedDay, selectedDay) || other.selectedDay == selectedDay)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isSyncing, isSyncing) || other.isSyncing == isSyncing)&&(identical(other.failure, failure) || other.failure == failure));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TimetableState&&const DeepCollectionEquality().equals(other._lectures, _lectures)&&(identical(other.selectedDay, selectedDay) || other.selectedDay == selectedDay)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.isSyncing, isSyncing) || other.isSyncing == isSyncing)&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.isSubmitting, isSubmitting) || other.isSubmitting == isSubmitting));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_lectures),selectedDay,isLoading,isSyncing,failure);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_lectures),selectedDay,isLoading,isSyncing,failure,isSubmitting);
 
 @override
 String toString() {
-  return 'TimetableState(lectures: $lectures, selectedDay: $selectedDay, isLoading: $isLoading, isSyncing: $isSyncing, failure: $failure)';
+  return 'TimetableState(lectures: $lectures, selectedDay: $selectedDay, isLoading: $isLoading, isSyncing: $isSyncing, failure: $failure, isSubmitting: $isSubmitting)';
 }
 
 
@@ -255,7 +257,7 @@ abstract mixin class _$TimetableStateCopyWith<$Res> implements $TimetableStateCo
   factory _$TimetableStateCopyWith(_TimetableState value, $Res Function(_TimetableState) _then) = __$TimetableStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<LectureEntity> lectures, DayOfWeek selectedDay, bool isLoading, bool isSyncing, TimetableFailures? failure
+ List<LectureEntity> lectures, DayOfWeek selectedDay, bool isLoading, bool isSyncing, TimetableFailures? failure, bool isSubmitting
 });
 
 
@@ -272,14 +274,15 @@ class __$TimetableStateCopyWithImpl<$Res>
 
 /// Create a copy of TimetableState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? lectures = null,Object? selectedDay = null,Object? isLoading = null,Object? isSyncing = null,Object? failure = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? lectures = null,Object? selectedDay = null,Object? isLoading = null,Object? isSyncing = null,Object? failure = freezed,Object? isSubmitting = null,}) {
   return _then(_TimetableState(
 lectures: null == lectures ? _self._lectures : lectures // ignore: cast_nullable_to_non_nullable
 as List<LectureEntity>,selectedDay: null == selectedDay ? _self.selectedDay : selectedDay // ignore: cast_nullable_to_non_nullable
 as DayOfWeek,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
 as bool,isSyncing: null == isSyncing ? _self.isSyncing : isSyncing // ignore: cast_nullable_to_non_nullable
 as bool,failure: freezed == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as TimetableFailures?,
+as TimetableFailures?,isSubmitting: null == isSubmitting ? _self.isSubmitting : isSubmitting // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

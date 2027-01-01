@@ -7,11 +7,7 @@ class HomeHeaderWidget extends StatelessWidget {
   final String userName;
   final VoidCallback? onAvatarTap;
 
-  const HomeHeaderWidget({
-    super.key,
-    required this.userName,
-    this.onAvatarTap,
-  });
+  const HomeHeaderWidget({super.key, required this.userName, this.onAvatarTap});
 
   String get _initial {
     final trimmed = userName.trim();

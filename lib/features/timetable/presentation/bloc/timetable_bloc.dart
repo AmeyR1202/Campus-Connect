@@ -56,9 +56,12 @@ class TimetableBloc extends Bloc<TimetableEvent, TimetableState> {
     Emitter<TimetableState> emit,
   ) async {
     // Clear old failure first so repeating the same failure still triggers BlocListener
-    emit(state.copyWith(failure: null));
+    emit(state.copyWith(isSubmitting: true, failure: null));
     final result = await action();
-    result.fold((failure) => emit(state.copyWith(failure: failure)), (_) {});
+    result.fold(
+      (failure) => emit(state.copyWith(isSubmitting: false, failure: failure)),
+      (_) => emit(state.copyWith(isSubmitting: false)),
+    );
   }
 
   Future<void> _onLectureAdded(

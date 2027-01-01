@@ -33,7 +33,7 @@ class AuthScrollShell extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.symmetric(
                     horizontal: tokens.horizontalPadding,
-                    vertical: tokens.gapSm,
+                    vertical: tokens.gapXs,
                   ),
                   child: child,
                 ),
