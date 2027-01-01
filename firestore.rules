@@ -15,6 +15,21 @@ rules_version = '2';
 //   - isEmailVerified: bool (required)
 //   - createdAt: timestamp (required, immutable)
 //
+// Subcollection: users/{userId}/lectures
+// Document ID: {lectureId}
+// Fields:
+//   - lectureId: string (required, immutable, length 1..256, must equal {lectureId})
+//   - userId: string (required, immutable, must equal {userId} and request.auth.uid)
+//   - subjectName: string (required, length 2..100)
+//   - subjectKey: string (required, non-empty, length 1..130)
+//   - day: string (required, enum: 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
+//   - type: string (required, enum: 'lecture', 'tutorial', 'lab')
+//   - startMinutes: int (required, >= 0 and < 1440)
+//   - endMinutes: int (required, > startMinutes and <= 1440)
+//   - room: string (required, length 0..100)
+//   - updatedAt: timestamp (required, must equal request.time via serverTimestamp())
+//   - createdAt: timestamp (required, immutable, must equal request.time on create)
+//
 // ===============================================================
 
 service cloud.firestore {
@@ -91,6 +106,45 @@ service cloud.firestore {
              data.createdAt is timestamp;
     }
 
+    function isValidLecture(data, userId, lectureId) {
+      let allowedFields = [
+        'lectureId',
+        'userId',
+        'subjectName',
+        'subjectKey',
+        'day',
+        'type',
+        'startMinutes',
+        'endMinutes',
+        'room',
+        'updatedAt',
+        'createdAt'
+      ];
+      return hasRequiredFields(allowedFields) &&
+             hasOnlyAllowedFields(allowedFields) &&
+             validStringLength('lectureId', 1, 256) &&
+             data.lectureId == lectureId &&
+             data.userId is string &&
+             data.userId == userId &&
+             data.userId == request.auth.uid &&
+             validStringLength('subjectName', 2, 100) &&
+             validStringLength('subjectKey', 1, 130) &&
+             data.day is string &&
+             data.day in ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] &&
+             data.type is string &&
+             data.type in ['lecture', 'tutorial', 'lab'] &&
+             data.startMinutes is int &&
+             data.startMinutes >= 0 &&
+             data.startMinutes < 1440 &&
+             data.endMinutes is int &&
+             data.endMinutes > data.startMinutes &&
+             data.endMinutes <= 1440 &&
+             validStringLength('room', 0, 100) &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time &&
+             data.createdAt is timestamp;
+    }
+
     // ===============================================================
     // Collection Rules
     // ===============================================================
@@ -113,6 +167,26 @@ service cloud.firestore {
 
       // Owner-only delete (required for deleteAccount flow before Firebase Auth user deletion)
       allow delete: if isOwner(userId);
+
+      match /lectures/{lectureId} {
+        // Owner-only read (covers both get for upsert check and list for fetchLectures query)
+        allow read: if isOwner(userId);
+
+        // Owner-only create with strict schema, UID consistency, and server timestamp validation
+        allow create: if isOwner(userId) &&
+                         uidUnchanged(userId) &&
+                         isValidLecture(request.resource.data, userId, lectureId) &&
+                         request.resource.data.createdAt == request.time;
+
+        // Owner-only update with full schema validation and immutable field protection
+        allow update: if isOwner(userId) &&
+                         uidNotModified() &&
+                         areImmutableFieldsUnchanged(['userId', 'lectureId', 'createdAt']) &&
+                         isValidLecture(request.resource.data, userId, lectureId);
+
+        // Owner-only delete
+        allow delete: if isOwner(userId);
+      }
     }
 
     // ===============================================================

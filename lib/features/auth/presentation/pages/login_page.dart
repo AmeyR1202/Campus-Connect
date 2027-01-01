@@ -96,7 +96,8 @@ class _LoginViewState extends State<_LoginView> {
           failure: (failure) => context.showErrorSnackBar(failure.message),
           unverified: (_) =>
               context.router.replaceAll([const VerifyEmailRoute()]),
-          authenticated: (_) => context.router.replaceAll([const HomeRoute()]),
+          authenticated: (_) =>
+              context.router.replaceAll([const MainShellRoute()]),
         );
       },
       child: Scaffold(
@@ -106,20 +107,20 @@ class _LoginViewState extends State<_LoginView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const AuthHeader(),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               const AuthHeroHeader(
                 eyebrow: 'BACK TO YOUR COMMUNITY',
                 title: 'Good to have\nyou back.',
                 subtitle: 'Log in to pick up where campus left off.',
               ),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               SocialAuthSection(
                 dividerText: 'or log in with email',
                 isLoading: isLoading,
               ),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               BlocBuilder<LoginFormCubit, LoginFormState>(
                 builder: (context, formState) {
@@ -135,7 +136,7 @@ class _LoginViewState extends State<_LoginView> {
                         errorText: formState.email.errorMessage,
                         onChanged: context.read<LoginFormCubit>().emailChanged,
                       ),
-                      SizedBox(height: tokens.gapMd),
+                      SizedBox(height: tokens.gapSm),
                       AppTextField(
                         label: 'Password',
                         hintText: '•••••••••',
@@ -173,7 +174,7 @@ class _LoginViewState extends State<_LoginView> {
               ),
 
               const Spacer(),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               AppButton(
                 text: 'Log in',
@@ -185,7 +186,7 @@ class _LoginViewState extends State<_LoginView> {
                 ),
                 onPressed: _handleLogin,
               ),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               Center(
                 child: Text(
@@ -196,7 +197,7 @@ class _LoginViewState extends State<_LoginView> {
                   ),
                 ),
               ),
-              SizedBox(height: tokens.gapSm),
+              SizedBox(height: tokens.gapXs),
               AuthFooterLink(
                 prompt: 'New around here?  ',
                 actionLabel: 'Create an account',
@@ -210,7 +211,7 @@ class _LoginViewState extends State<_LoginView> {
                 ),
                 onTap: () => context.router.push(const SignUpRoute()),
               ),
-              SizedBox(height: tokens.gapSm),
+              SizedBox(height: tokens.gapXs),
               Center(
                 child: Text(
                   'By continuing, you agree to our\nTerms of Use and Privacy Policy.',

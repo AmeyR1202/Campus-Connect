@@ -36,4 +36,7 @@ abstract final class AppColors {
   // Semantic Accents
   static const Color emeraldGreen = Color(0xFF10B981);
   static const Color errorRed = Color(0xFFFF5252);
+  static const Color attendanceSafe = Color(0xFF1B6B47);
+  static const Color attendanceModerate = Color(0xFFF5820D);
+  static const Color attendanceDanger = Color(0xFFB4232C);
 }

@@ -52,7 +52,7 @@ class _SplashPageState extends State<SplashPage>
     state.whenOrNull(
       unauthenticated: () => context.router.replace(const OnboardingRoute()),
       unverified: (user) => context.router.replace(const VerifyEmailRoute()),
-      authenticated: (user) => context.router.replace(const HomeRoute()),
+      authenticated: (user) => context.router.replace(const MainShellRoute()),
       emailVerified: (_) => context.router.replace(const AccountReadyRoute()),
       failure: (_) => context.router.replace(const OnboardingRoute()),
     );

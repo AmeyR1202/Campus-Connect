@@ -6,6 +6,7 @@ These rules apply across all sessions for this repository.
 
 - **Guide, don't dump**: Do not write entire features blindly. Explain the architectural "why", provide blueprints/patterns or single reference functions, let the user write the code, and review it thoroughly.
 - **Proactive Optimization**: Always point out when something can be done in a cleaner, faster, or more idiomatic/optimized way—even if the user didn't explicitly ask.
+- **Interview Grill Mode**: After any feature, refactor, or bug fix, quiz the user with concrete 8–12+ LPA interview questions on the exact code and trade-offs until they can explain it in their own words.
 
 ## 2. Architecture & Engineering Principles
 

@@ -105,7 +105,8 @@ class _SignUpViewState extends State<_SignUpView> {
           failure: (failure) => context.showErrorSnackBar(failure.message),
           unverified: (_) =>
               context.router.replaceAll([const VerifyEmailRoute()]),
-          authenticated: (_) => context.router.replaceAll([const HomeRoute()]),
+          authenticated: (_) =>
+              context.router.replaceAll([const MainShellRoute()]),
         );
       },
       child: Scaffold(
@@ -115,20 +116,20 @@ class _SignUpViewState extends State<_SignUpView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const AuthHeader(),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               const AuthHeroHeader(
                 eyebrow: 'YOUR CAMPUS STARTS HERE',
                 title: 'Make yourself\nat home.',
                 subtitle: 'Create your account. Find your community.',
               ),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               SocialAuthSection(
                 dividerText: 'or sign up with email',
                 isLoading: isLoading,
               ),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               BlocBuilder<SignUpFormCubit, SignUpFormState>(
                 builder: (context, formState) {
@@ -143,7 +144,7 @@ class _SignUpViewState extends State<_SignUpView> {
                         errorText: formState.name.errorMessage,
                         onChanged: context.read<SignUpFormCubit>().nameChanged,
                       ),
-                      SizedBox(height: tokens.gapMd),
+                      SizedBox(height: tokens.gapSm),
                       AppTextField(
                         label: 'Email address',
                         hintText: 'you@example.com',
@@ -153,7 +154,7 @@ class _SignUpViewState extends State<_SignUpView> {
                         errorText: formState.email.errorMessage,
                         onChanged: context.read<SignUpFormCubit>().emailChanged,
                       ),
-                      SizedBox(height: tokens.gapMd),
+                      SizedBox(height: tokens.gapSm),
                       AppTextField(
                         label: 'Password',
                         hintText: '•••••••••',
@@ -172,7 +173,7 @@ class _SignUpViewState extends State<_SignUpView> {
               ),
 
               const Spacer(),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               AppButton(
                 text: 'Sign up',
@@ -184,7 +185,7 @@ class _SignUpViewState extends State<_SignUpView> {
                 ),
                 onPressed: _handleSignUp,
               ),
-              SizedBox(height: tokens.gapMd),
+              SizedBox(height: tokens.gapSm),
 
               Center(
                 child: Text(
@@ -197,7 +198,7 @@ class _SignUpViewState extends State<_SignUpView> {
                   ),
                 ),
               ),
-              SizedBox(height: tokens.gapSm),
+              SizedBox(height: tokens.gapXs),
               AuthFooterLink(
                 prompt: 'Already have an account? ',
                 actionLabel: 'Log in',
